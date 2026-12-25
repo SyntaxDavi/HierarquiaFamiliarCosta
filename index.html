@@ -224,13 +224,13 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 <script>
 /* p = [pai, mãe]; par = cônjuges; vivo: true, false ou null (não sei) */
 const BASE=[
-{"id":"pedro","n":"Pedro Abel da Costa","vivo":false,"g":"m","p":["fernando","cacilda"],"par":["zair"],"nasc":"Por volta de 1951","fal":"12/12/2003","obs":"O óbito foi registrado em Campo Bom, RS, e traz os nomes dos pais: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
-{"id":"zair","n":"Zair Rosa da Costa","vivo":true,"g":"f","p":[null,null],"obs":"Solteira, era da Rosa. Falta descobrir os pais, o ano e a cidade em que ela nasceu."},
-{"id":"fernando","n":"Fernando Neri da Costa","vivo":null,"g":"m","p":[null,null],"par":["cacilda"],"obs":"Pai do Pedro Abel, segundo o óbito dele, de 2003: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
-{"id":"cacilda","n":"Cacilda Rodrigues da Costa","vivo":null,"g":"f","p":[null,null],"obs":"Mãe do Pedro Abel, segundo o óbito dele, de 2003: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
+{"id":"pedro","n":"Pedro Abel da Costa","vivo":false,"g":"m","p":["fernando","cacilda"],"par":["zair"],"nasc":"28/08/1951","fal":"12/12/2003","local":"Campo Novo, RS","obs":"Era pedreiro. Morreu em Campo Bom, onde foi sepultado, no cemitério católico. O óbito traz os pais, a esposa e os três filhos: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
+{"id":"zair","n":"Zair Rosa da Costa","vivo":true,"g":"f","p":[null,null],"obs":"Solteira, era da Rosa. O casamento com o Pedro Abel foi registrado em Crissiumal, segundo o óbito dele. Falta descobrir os pais, o ano e a cidade em que ela nasceu."},
+{"id":"fernando","n":"Fernando Neri da Costa","vivo":false,"g":"m","p":[null,null],"par":["cacilda"],"obs":"Pai do Pedro Abel, segundo o óbito dele, de 2003. Já tinha falecido nessa época: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
+{"id":"cacilda","n":"Cacilda Rodrigues da Costa","vivo":false,"g":"f","p":[null,null],"obs":"Mãe do Pedro Abel, segundo o óbito dele, de 2003. Já tinha falecido nessa época: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
 {"id":"leila","n":"Leila Rosa da Costa Muller","vivo":false,"g":"f","p":["pedro","zair"],"par":["jair"],"nasc":"1975","fal":"2017","local":"Crissiumal, RS"},
-{"id":"solange","n":"Solange Rosa da Costa","vivo":null,"g":"f","p":["pedro","zair"],"obs":"Também tem filhas. Faltam os nomes delas."},
-{"id":"roniel","n":"Roniel André Rosa da Costa","vivo":null,"g":"m","p":["pedro","zair"]},
+{"id":"solange","n":"Solange Rosa da Costa","vivo":null,"g":"f","p":["pedro","zair"],"nasc":"aprox. 1977","obs":"O ano vem da idade dela no óbito do pai, de 2003. Também tem filhas. Faltam os nomes delas."},
+{"id":"roniel","n":"Roniel André Rosa da Costa","vivo":null,"g":"m","p":["pedro","zair"],"nasc":"aprox. 1983","obs":"O ano vem da idade dele no óbito do pai, de 2003."},
 {"id":"jair","n":"Jair José Muller","vivo":true,"g":"m","p":[null,null],"nasc":"1971","local":"Céu Azul, PR","obs":"A família dele está no site das famílias Muller e Wuaden: https://syntaxdavi.github.io/HierarquiaFamiliar/"},
 {"id":"edson","n":"Edson Matiola","vivo":false,"g":"m","p":[null,null]},
 {"id":"daniela","n":"Daniela Cássia Muller","vivo":true,"g":"f","p":["jair","leila"],"nasc":"1993"},
@@ -245,7 +245,8 @@ const BASE=[
 {"id":"helena","n":"Helena","vivo":true,"g":"f","p":[null,"daniela"]}
 ];
 const PISTAS=[
-{"t":"Os pais do Pedro Abel","g":"Registro de óbito","x":"O óbito, de 12/12/2003, registrado em Campo Bom, diz que ele era filho de Fernando Neri da Costa e Cacilda Rodrigues da Costa.","f":[["Óbito de 2003","https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"]]},
+{"t":"O que diz o óbito do Pedro Abel","g":"Provado, imagem do registro conferida","x":"O registro, feito em Campo Bom em 15/12/2003, diz que ele nasceu em Campo Novo em 28/08/1951, era pedreiro e era filho de Fernando Neri da Costa e Cacilda Rodrigues da Costa, já falecidos. Traz também a esposa, Zair da Rosa da Costa, e os filhos Leila, Solange e Roniel.","f":[["Óbito de 2003","https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"]]},
+{"t":"Onde está o casamento do Pedro Abel com a Zair","g":"Citado no óbito dele","x":"Está no Cartório dos Registros Públicos de Crissiumal: livro B-14, folha 35, número 4975. Esse livro não aparece entre os abertos no FamilySearch. A certidão deve trazer os pais da Zair.","f":[["Óbito de 2003","https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"]]},
 {"t":"Lila Costa da Silva, talvez irmã do Pedro Abel","g":"Só uma pista, fora da árvore","x":"Ela morreu em 17/10/1979, aos 43 anos, e a mãe também se chamava Cacilda Rodrigues da Costa. O registro não traz o nome do pai, então pode ser outra família.","f":[["Óbito de 1979","https://www.familysearch.org/ark:/61903/1:1:6ZY1-SZDD"]]}
 ];
 const TEMPO=[
@@ -254,8 +255,9 @@ const TEMPO=[
 [0,"1913","L","Três Passos vira distrito","Fazia parte de Palmeira.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
 [0,"1930","L","Os colonos chegam a Crissiumal","Agricultores vindos de Estrela, Lajeado e Sobradinho abrem as primeiras lavouras. O nome vem da criciúma, uma taquara comum na região.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/crissiumal.pdf"],
 [0,"1944","L","Três Passos vira município","Crissiumal passa a ser distrito dele.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
-[1,"1951","C","Nasce Pedro Abel da Costa","O ano é aproximado.","pedro","https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"],
+[1,"1951","C","Nasce Pedro Abel da Costa","Em 28/08, em Campo Novo, que na época fazia parte de Três Passos.","pedro","https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"],
 [1,"1954","L","Crissiumal vira município","A população votou pela separação de Três Passos.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/crissiumal.pdf"],
+[1,"1959","L","Campo Novo vira município","A cidade onde o Pedro Abel nasceu se separa de Três Passos.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
 [1,"1975","T","Nasce Leila","Em Crissiumal, filha do Pedro Abel e da Zair.","leila",""],
 [1,"1975","L","Da roça para as fábricas de calçado","Entre meados dos anos 1970 e o começo dos 1980, muita gente da região de Três Passos vai trabalhar em Campo Bom e nas cidades vizinhas.","","https://www.ihu.unisinos.br/images/stories/cadernos/ihu/012cadernosihu.pdf"],
 [1,"1980","L","Campo Bom dobra de tamanho","Passa de 16.617 moradores, em 1970, para 33.791.","","https://seer.ufrgs.br/revpgdr/article/download/91834/pdf"],
@@ -269,10 +271,11 @@ const CURIOSIDADES=[
 ["Crissiumal era maior que a sede","Em 1950, a vila de Crissiumal tinha mais moradores que a sede de Três Passos, o município de que ela fazia parte. Quatro anos depois, virou município."]
 ];
 const FALTA=[
-["Quem são os pais da Zair","É a maior lacuna da árvore. A certidão de nascimento de um dos filhos dela deve trazer os nomes, porque costuma citar os quatro avós."],
-["O casamento do Pedro Abel com a Zair","Falta saber quando e onde foi."],
+["Quem são os pais da Zair","É a maior lacuna da árvore. O caminho mais curto é a certidão do casamento dela com o Pedro Abel, que está no cartório de Crissiumal: livro B-14, folha 35, número 4975."],
+["Os avós do Pedro Abel","O nascimento dele, de 1951, em Campo Novo, deve trazer os nomes dos quatro avós. É o jeito de subir mais uma geração dos Costa e dos Rodrigues."],
 ["Os irmãos do Pedro Abel","Ainda não há nenhum confirmado."],
-["Os pais do Fernando Neri e da Cacilda","O óbito de cada um deve trazer os nomes, mas falta encontrar."],
+["Quando o Fernando Neri e a Cacilda morreram","Foi antes de dezembro de 2003. O óbito de cada um deve trazer também os pais deles."],
+["Quando a família foi para Campo Bom","A Leila nasceu em Crissiumal em 1975. Falta saber em que ano eles se mudaram."],
 ["Nomes que faltam","As filhas da Solange e o sobrenome do Arthur, filho do Roniel."]
 ];
 /* ==== fim dos dados ==== */
@@ -566,9 +569,9 @@ function explorar(topo){if(!P[foco1])foco1='pedro';const id=foco1,x=P[id],E=$('#
 async function naArvore(id){if(vista!=='arvore')await abrir('arvore');else if(sel)await fechar();if(vista!=='arvore'||sel)return;marca=id;marcar();mostrar(id,true);naTela('id',id)?.focus({preventScroll:true})}
 
 /* ==== início ==== */
-const ROTA=[['Costa','família do Pedro Abel','C',[['Por volta de 1951','cidade a descobrir','Nasce Pedro Abel, filho de Fernando e Cacilda.','pedro']]],
+const ROTA=[['Costa','família do Pedro Abel','C',[['1951','Campo Novo, RS','Nasce Pedro Abel, filho de Fernando e Cacilda.','pedro']]],
 ['Rosa','família da Zair','R',[['Falta saber','Pais da Zair','Ainda não apareceu um registro com os nomes deles.','zair']]],
-['As duas juntas','desde o casamento','T',[['1975','Crissiumal, RS','Nasce Leila.','leila'],['2003','Campo Bom, RS','Onde foi registrado o óbito do Pedro Abel.','pedro']]]];
+['As duas juntas','desde o casamento','T',[['Sem data','Crissiumal, RS','Pedro Abel e Zair se casam. Falta a data.','zair'],['1975','Crissiumal, RS','Nasce Leila, filha do casal.','leila'],['2003','Campo Bom, RS','Morre Pedro Abel.','pedro']]]];
 const CAPA=['O caminho para Campo Bom','Uma cidade com nome de taquara'];
 const ANTIGAS=[['fernando','Costa','Fernando Neri e Cacilda, pais do Pedro Abel']];
 /* barrado em ponto cruz, como nos panos de parede: r = linha vermelha, b = azul */
