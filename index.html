@@ -201,7 +201,7 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 </div>
 <section id="v-ini" class="vista" aria-label="Início" hidden>
 <div class="capa"><div class="barra" aria-hidden="true"></div>
-<h2>De Crissiumal a Campo Bom, no Rio Grande do Sul</h2><p id="resumo"></p>
+<h2>De Santa Maria a Campo Bom, no Rio Grande do Sul</h2><p id="resumo"></p>
 <div class="busca1" id="busca1"><label for="nome">Procure alguém das famílias</label></div>
 <div class="fila"><button type="button" class="p" data-ir="arvore">Ver a árvore</button><button type="button" data-ir="ger">Lista por geração</button></div></div>
 <div class="parte"><h2>O caminho das duas famílias</h2><div class="dois" id="rota"></div><div class="fila"><button type="button" data-ir="tempo">Ver a linha do tempo completa</button></div></div>
@@ -224,59 +224,100 @@ dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-
 <script>
 /* p = [pai, mãe]; par = cônjuges; vivo: true, false ou null (não sei) */
 const BASE=[
-{"id":"pedro","n":"Pedro Abel da Costa","vivo":false,"g":"m","p":["fernando","cacilda"],"par":["zair"],"nasc":"28/08/1951","fal":"12/12/2003","local":"Campo Novo, RS","obs":"Era pedreiro. Morreu em Campo Bom, onde foi sepultado, no cemitério católico. O óbito traz os pais, a esposa e os três filhos: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
-{"id":"zair","n":"Zair Rosa da Costa","vivo":true,"g":"f","p":[null,null],"obs":"Solteira, era da Rosa. O casamento com o Pedro Abel foi registrado em Crissiumal, segundo o óbito dele. Falta descobrir os pais, o ano e a cidade em que ela nasceu."},
-{"id":"fernando","n":"Fernando Neri da Costa","vivo":false,"g":"m","p":[null,null],"par":["cacilda"],"obs":"Pai do Pedro Abel, segundo o óbito dele, de 2003. Já tinha falecido nessa época: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
-{"id":"cacilda","n":"Cacilda Rodrigues da Costa","vivo":false,"g":"f","p":[null,null],"obs":"Mãe do Pedro Abel, segundo o óbito dele, de 2003. Já tinha falecido nessa época: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
-{"id":"leila","n":"Leila Rosa da Costa Muller","vivo":false,"g":"f","p":["pedro","zair"],"par":["jair"],"nasc":"1975","fal":"2017","local":"Crissiumal, RS"},
-{"id":"solange","n":"Solange Rosa da Costa","vivo":null,"g":"f","p":["pedro","zair"],"nasc":"aprox. 1977","obs":"O ano vem da idade dela no óbito do pai, de 2003. Também tem filhas. Faltam os nomes delas."},
-{"id":"roniel","n":"Roniel André Rosa da Costa","vivo":null,"g":"m","p":["pedro","zair"],"nasc":"aprox. 1983","obs":"O ano vem da idade dele no óbito do pai, de 2003."},
-{"id":"jair","n":"Jair José Muller","vivo":true,"g":"m","p":[null,null],"nasc":"1971","local":"Céu Azul, PR","obs":"A família dele está no site das famílias Muller e Wuaden: https://syntaxdavi.github.io/HierarquiaFamiliar/"},
-{"id":"edson","n":"Edson Matiola","vivo":false,"g":"m","p":[null,null]},
-{"id":"daniela","n":"Daniela Cássia Muller","vivo":true,"g":"f","p":["jair","leila"],"nasc":"1993"},
-{"id":"davi","n":"Davi Arthur Muller","vivo":true,"g":"m","p":["jair","leila"],"nasc":"2004","local":"Campo Bom, RS"},
-{"id":"samuel","n":"Samuel Felipe Matiola","vivo":true,"g":"m","p":["edson","leila"]},
-{"id":"nicolas","n":"Nicolas Matiola","vivo":true,"g":"m","p":["edson","leila"]},
-{"id":"bernardo","n":"Bernardo Otto","vivo":null,"g":"m","p":[null,"solange"]},
-{"id":"pedroh","n":"Pedro Henrique da Costa","vivo":null,"g":"m","p":[null,"solange"]},
-{"id":"arthur","n":"Arthur","vivo":null,"g":"m","p":["roniel",null],"ded":"Falta o sobrenome."},
-{"id":"levi","n":"Levi","vivo":true,"g":"m","p":[null,"daniela"]},
-{"id":"iara","n":"Iara","vivo":true,"g":"f","p":[null,"daniela"]},
-{"id":"helena","n":"Helena","vivo":true,"g":"f","p":[null,"daniela"]}
+{"id": "pedro", "n": "Pedro Abel da Costa", "vivo": false, "g": "m", "p": ["fernando", "cacilda"], "par": ["zair"], "nasc": "28/08/1951", "fal": "12/12/2003", "local": "Campo Novo, RS", "obs": "Era pedreiro. Morreu em Campo Bom, onde foi sepultado, no cemitério católico. O óbito traz os pais, a esposa e os três filhos: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
+{"id": "zair", "n": "Zair Rosa da Costa", "vivo": true, "g": "f", "p": [null, null], "obs": "Solteira, era da Rosa. O casamento com o Pedro Abel foi registrado em Crissiumal, segundo o óbito dele. Falta descobrir os pais, o ano e a cidade em que ela nasceu."},
+{"id": "fernando", "n": "Fernando Neri da Costa", "vivo": false, "g": "m", "p": ["engracio", "alzira"], "par": ["cacilda"], "obs": "Era agricultor. Casou com a Cacilda em 20/06/1933, no livro de Catuípe, que era distrito de Santo Ângelo: https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8. Morreu em Pérola d'Oeste, PR. O óbito só foi registrado em 1978, pelo Pedro Abel, e diz que ele deixou 9 filhos, 4 deles já falecidos: https://www.familysearch.org/ark:/61903/1:1:848F-2XMM", "nasc": "26/05/1909", "fal": "10/12/1971", "local": "Santa Maria, RS"},
+{"id": "cacilda", "n": "Cacilda Rodrigues da Costa", "vivo": false, "g": "f", "p": ["franciscorb", "castorina"], "obs": "Solteira, era Cacilda Dornelles Batista. Depois de casada aparece como Batista da Costa e como Rodrigues da Costa. A data e a cidade da morte, Crissiumal, estão anotadas na margem do casamento, de 1933: https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8", "nasc": "20/12/1916", "fal": "10/08/1987", "local": "Campo Novo, RS"},
+{"id": "leila", "n": "Leila Rosa da Costa Muller", "vivo": false, "g": "f", "p": ["pedro", "zair"], "par": ["jair"], "nasc": "1975", "fal": "2017", "local": "Crissiumal, RS"},
+{"id": "solange", "n": "Solange Rosa da Costa", "vivo": null, "g": "f", "p": ["pedro", "zair"], "nasc": "aprox. 1977", "obs": "O ano vem da idade dela no óbito do pai, de 2003. Também tem filhas. Faltam os nomes delas."},
+{"id": "roniel", "n": "Roniel André Rosa da Costa", "vivo": null, "g": "m", "p": ["pedro", "zair"], "nasc": "aprox. 1983", "obs": "O ano vem da idade dele no óbito do pai, de 2003."},
+{"id": "jair", "n": "Jair José Muller", "vivo": true, "g": "m", "p": [null, null], "nasc": "1971", "local": "Céu Azul, PR", "obs": "A família dele está no site das famílias Muller e Wuaden: https://syntaxdavi.github.io/HierarquiaFamiliar/"},
+{"id": "edson", "n": "Edson Matiola", "vivo": false, "g": "m", "p": [null, null]},
+{"id": "daniela", "n": "Daniela Cássia Muller", "vivo": true, "g": "f", "p": ["jair", "leila"], "nasc": "1993"},
+{"id": "davi", "n": "Davi Arthur Muller", "vivo": true, "g": "m", "p": ["jair", "leila"], "nasc": "2004", "local": "Campo Bom, RS"},
+{"id": "samuel", "n": "Samuel Felipe Matiola", "vivo": true, "g": "m", "p": ["edson", "leila"]},
+{"id": "nicolas", "n": "Nicolas Matiola", "vivo": true, "g": "m", "p": ["edson", "leila"]},
+{"id": "bernardo", "n": "Bernardo Otto", "vivo": null, "g": "m", "p": [null, "solange"]},
+{"id": "pedroh", "n": "Pedro Henrique da Costa", "vivo": null, "g": "m", "p": [null, "solange"]},
+{"id": "arthur", "n": "Arthur", "vivo": null, "g": "m", "p": ["roniel", null], "ded": "Falta o sobrenome."},
+{"id": "levi", "n": "Levi", "vivo": true, "g": "m", "p": [null, "daniela"]},
+{"id": "iara", "n": "Iara", "vivo": true, "g": "f", "p": [null, "daniela"]},
+{"id": "helena", "n": "Helena", "vivo": true, "g": "f", "p": [null, "daniela"]},
+{"id": "engracio", "n": "Engracio Frutuoso da Costa", "vivo": false, "g": "m", "p": ["andre", "felicissima"], "par": ["alzira"], "nasc": "aprox. 1884", "local": "Rio Grande do Sul", "obs": "Casou com a Alzira em 21/07/1906, em Silveira Martins, na época parte de Santa Maria, com 22 anos: https://www.familysearch.org/ark:/61903/1:1:6FDS-5PJF. O casamento do filho Fernando, de 1933, diz que ele nasceu em 16/04/1890 e morava em Cruz Alta. As duas idades não batem: https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8"},
+{"id": "alzira", "n": "Alzira Leal de Oliveira Costa", "vivo": false, "g": "f", "p": ["antonioleal", "benevenuta"], "nasc": "aprox. 1882", "fal": "08/06/1926", "local": "Rio Grande do Sul", "obs": "Tinha 24 anos ao casar com o Engracio, em 1906: https://www.familysearch.org/ark:/61903/1:1:6FDS-5PJF. A data da morte está no casamento do filho Fernando: https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8"},
+{"id": "mariaolminda", "n": "Maria Olminda Costa", "vivo": false, "g": "f", "p": ["engracio", "alzira"], "nasc": "06/08/1914", "obs": "Irmã do Fernando. Casou em Cruz Alta, em 29/04/1939: https://www.familysearch.org/ark:/61903/1:1:X9B9-3HK6"},
+{"id": "joaomanoel", "n": "João Manoel Costa", "vivo": false, "g": "m", "p": ["engracio", "alzira"], "nasc": "aprox. 1916", "fal": "22/03/1984", "obs": "Irmão do Fernando. Morreu em Santa Maria, aos 67 anos: https://www.familysearch.org/ark:/61903/1:1:6RMN-6TBK"},
+{"id": "andre", "n": "André José da Costa", "vivo": false, "g": "m", "p": ["jacob", "ignacia"], "par": ["felicissima"], "local": "São Paulo", "obs": "Era lavrador e vivia em Arroio Grande, em Santa Maria. O nascimento do filho Juvenal, de 1879, diz que ele era de São Paulo e traz os nomes dos pais: https://www.familysearch.org/ark:/61903/1:1:DSJR-N5T2"},
+{"id": "felicissima", "n": "Felicissima Maria dos Santos", "vivo": false, "g": "f", "p": ["joaosantos", "joannam"], "local": "São Martinho, RS", "obs": "Casou com o André na paróquia de São Martinho. Os pais dela estão no nascimento do filho Juvenal, de 1879: https://www.familysearch.org/ark:/61903/1:1:DSJR-N5T2"},
+{"id": "juvenal", "n": "Juvenal da Costa", "vivo": false, "g": "m", "p": ["andre", "felicissima"], "nasc": "05/04/1879", "local": "Santa Maria, RS", "obs": "Irmão do Engracio. Fonte: registro de nascimento, em Santa Maria: https://www.familysearch.org/ark:/61903/1:1:DSJR-N5T2"},
+{"id": "jacob", "n": "Jacob Antonio da Costa", "vivo": false, "g": "m", "p": [null, null], "par": ["ignacia"], "obs": "Avô paterno no nascimento do Juvenal, de 1879. É o Costa mais antigo da árvore: https://www.familysearch.org/ark:/61903/1:1:DSJR-N5T2"},
+{"id": "ignacia", "n": "Ignacia Maria das Dores", "vivo": false, "g": "f", "p": [null, null], "obs": "Avó paterna no nascimento do Juvenal, de 1879: https://www.familysearch.org/ark:/61903/1:1:DSJR-N5T2"},
+{"id": "joaosantos", "n": "João José dos Santos", "vivo": false, "g": "m", "p": [null, null], "par": ["joannam"], "obs": "Avô materno no nascimento do Juvenal, de 1879: https://www.familysearch.org/ark:/61903/1:1:DSJR-N5T2"},
+{"id": "joannam", "n": "Joanna Marques dos Santos", "vivo": false, "g": "f", "p": [null, null], "obs": "Avó materna no nascimento do Juvenal, de 1879: https://www.familysearch.org/ark:/61903/1:1:DSJR-N5T2"},
+{"id": "antonioleal", "n": "Antonio Leal de Oliveira", "vivo": false, "g": "m", "p": [null, null], "par": ["benevenuta"], "obs": "Pai da Alzira, segundo o casamento dela, de 1906. Morava em Santa Maria: https://www.familysearch.org/ark:/61903/1:1:6FDS-5PJF"},
+{"id": "benevenuta", "n": "Benevenuta Joaquina da Conceição", "vivo": false, "g": "f", "p": [null, null], "obs": "Mãe da Alzira, segundo o casamento dela, de 1906. Morava em Santa Maria: https://www.familysearch.org/ark:/61903/1:1:6FDS-5PJF"},
+{"id": "franciscorb", "n": "Francisco Rodrigues Batista", "vivo": false, "g": "m", "p": ["manoelrb", "manoela"], "par": ["castorina"], "nasc": "27/08/1881", "local": "Rio Grande do Sul", "obs": "Era agricultor. A data de nascimento está no casamento da filha Cacilda, de 1933: https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8. Os pais dele estão no nascimento do filho Nicanor: https://www.familysearch.org/ark:/61903/1:1:6VZ1-JHD9"},
+{"id": "castorina", "n": "Castorina Batista Dornelles", "vivo": false, "g": "f", "p": ["luizd", "idalina"], "nasc": "27/05/1890", "local": "Rio Grande do Sul", "obs": "A data de nascimento está no casamento da filha Cacilda, de 1933: https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8. Os pais dela estão no nascimento do filho Nicanor: https://www.familysearch.org/ark:/61903/1:1:6VZ1-JHD9"},
+{"id": "nicanor", "n": "Nicanor Rodrigues Baptista", "vivo": false, "g": "m", "p": ["franciscorb", "castorina"], "nasc": "27/08/1908", "local": "Campo Novo, RS", "obs": "Irmão da Cacilda. Só foi registrado em 16/12/1931, aos 23 anos: https://www.familysearch.org/ark:/61903/1:1:6VZ1-JHD9. Foi testemunha no óbito do Fernando, em 1978: https://www.familysearch.org/ark:/61903/1:1:848F-2XMM"},
+{"id": "manoelrb", "n": "Manoel Rodrigues Baptista", "vivo": false, "g": "m", "p": [null, null], "par": ["manoela"], "obs": "Avô paterno no registro do Nicanor. Em 1931, já tinha falecido: https://www.familysearch.org/ark:/61903/1:1:6VZ1-JHD9"},
+{"id": "manoela", "n": "Manoela Baptista Pahim", "vivo": false, "g": "f", "p": [null, null], "obs": "Avó paterna no registro do Nicanor, feito em 1931. O último sobrenome é difícil de ler, pode ser Pahim ou Palino: https://www.familysearch.org/ark:/61903/1:1:6VZ1-JHD9"},
+{"id": "luizd", "n": "Luiz João Dornelles", "vivo": false, "g": "m", "p": [null, null], "par": ["idalina"], "obs": "Avô materno no registro do Nicanor, feito em 1931, em Campo Novo: https://www.familysearch.org/ark:/61903/1:1:6VZ1-JHD9"},
+{"id": "idalina", "n": "Idalina Teixeira Brazil", "vivo": false, "g": "f", "p": [null, null], "obs": "Avó materna no registro do Nicanor, feito em 1931, em Campo Novo: https://www.familysearch.org/ark:/61903/1:1:6VZ1-JHD9"}
 ];
 const PISTAS=[
-{"t":"O que diz o óbito do Pedro Abel","g":"Provado, imagem do registro conferida","x":"O registro, feito em Campo Bom em 15/12/2003, diz que ele nasceu em Campo Novo em 28/08/1951, era pedreiro e era filho de Fernando Neri da Costa e Cacilda Rodrigues da Costa, já falecidos. Traz também a esposa, Zair da Rosa da Costa, e os filhos Leila, Solange e Roniel.","f":[["Óbito de 2003","https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"]]},
-{"t":"Onde está o casamento do Pedro Abel com a Zair","g":"Citado no óbito dele","x":"Está no Cartório dos Registros Públicos de Crissiumal: livro B-14, folha 35, número 4975. Esse livro não aparece entre os abertos no FamilySearch. A certidão deve trazer os pais da Zair.","f":[["Óbito de 2003","https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"]]},
-{"t":"Lila Costa da Silva, talvez irmã do Pedro Abel","g":"Só uma pista, fora da árvore","x":"Ela morreu em 17/10/1979, aos 43 anos, e a mãe também se chamava Cacilda Rodrigues da Costa. O registro não traz o nome do pai, então pode ser outra família.","f":[["Óbito de 1979","https://www.familysearch.org/ark:/61903/1:1:6ZY1-SZDD"]]}
+{"t": "Os pais do Pedro Abel casaram em 1933", "g": "Provado, imagens conferidas", "x": "O livro de Catuípe traz o casamento de Fernando Nery da Costa com Cacilda Dornelles Batista, em 20/06/1933, com os pais dos dois. O óbito do Pedro Abel chama a mãe de Cacilda Rodrigues da Costa, mas é a mesma pessoa: o nascimento de uma irmã dele, em Campo Novo, usa esse nome e cita os mesmos avós do casamento.", "f": [["Casamento de 1933", "https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8"], ["Óbito do Pedro Abel", "https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"]]},
+{"t": "O óbito do Fernando, sete anos depois", "g": "Provado, imagem conferida", "x": "O Fernando morreu em 10/12/1971, em Pérola d'Oeste, no Paraná. O registro só foi feito em 15/12/1978, e quem foi ao cartório foi o Pedro Abel. O Nicanor, irmão da Cacilda, assinou como testemunha. O índice do FamilySearch traz 1978 como ano da morte, mas o texto diz 1971.", "f": [["Óbito do Fernando", "https://www.familysearch.org/ark:/61903/1:1:848F-2XMM"]]},
+{"t": "A origem dos Costa", "g": "Provado, imagens conferidas", "x": "O Engracio, pai do Fernando, casou em 1906 e era filho de André José da Costa e Felicissima Maria dos Santos. Em 1879, o casal registrou outro filho em Santa Maria. Esse registro diz que o André era de São Paulo e que os pais dele eram Jacob Antonio da Costa e Ignacia Maria das Dores.", "f": [["Casamento de 1906", "https://www.familysearch.org/ark:/61903/1:1:6FDS-5PJF"], ["Nascimento de 1879", "https://www.familysearch.org/ark:/61903/1:1:DSJR-N5T2"]]},
+{"t": "A família da Cacilda", "g": "Provado, imagens conferidas", "x": "Ela era filha de Francisco Rodrigues Batista e Castorina Batista Dornelles. Os avós aparecem no registro do irmão Nicanor: Manoel Rodrigues Baptista, Manoela Baptista Pahim, Luiz João Dornelles e Idalina Teixeira Brazil.", "f": [["Casamento de 1933", "https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8"], ["Registro do Nicanor", "https://www.familysearch.org/ark:/61903/1:1:6VZ1-JHD9"]]},
+{"t": "O que diz o óbito do Pedro Abel", "g": "Provado, imagem conferida", "x": "Ele nasceu em Campo Novo em 28/08/1951 e era pedreiro. O registro traz os pais, já falecidos, a esposa, Zair da Rosa da Costa, e os filhos Leila, Solange e Roniel.", "f": [["Óbito de 2003", "https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"]]},
+{"t": "Onde está o casamento do Pedro Abel com a Zair", "g": "Citado no óbito dele", "x": "Está no Cartório dos Registros Públicos de Crissiumal: livro B-14, folha 35, número 4975. Esse livro não aparece entre os abertos no FamilySearch. A certidão deve trazer os pais da Zair.", "f": [["Óbito de 2003", "https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"]]},
+{"t": "Irmãos do Pedro Abel", "g": "Só no índice, fora da árvore", "x": "O índice mostra uma irmã com nome parecido com Arcida e um irmão sem nome legível, os dois de Campo Novo, e uma irmã sem nome, mãe de Valmir Rodrigues da Costa, de Crissiumal. As imagens não estão abertas, então faltam os nomes certos e os anos.", "f": []},
+{"t": "O Engracio pode ter morrido em Horizontina", "g": "Só uma pista, fora da árvore", "x": "Um Engracio da Costa morreu em Horizontina em 20/05/1944, com 54 anos. A idade bate com o nascimento em 1890, mas os nomes dos pais não são exatamente iguais.", "f": [["Óbito de 1944", "https://www.familysearch.org/ark:/61903/1:1:XSXJ-XKST"]]},
+{"t": "O que já foi procurado sobre a Zair", "g": "Nada encontrado", "x": "Foram vistos quase todos os cerca de 400 registros do estado com alguém chamado Zair, além das grafias Zaira, Izair e Zahir. O único que é dela é o óbito do Pedro Abel. Os nascimentos e casamentos dessa época ainda não estão abertos na internet.", "f": []},
+{"t": "Lila Costa da Silva não é irmã do Pedro Abel", "g": "Descartada", "x": "A mãe dela também se chamava Cacilda Rodrigues da Costa, mas o registro mostra outra família, da região de Santa Maria.", "f": [["Óbito de 1979", "https://www.familysearch.org/ark:/61903/1:1:6ZY1-SZDD"]]}
 ];
 const TEMPO=[
-[0,"1874","L","Palmeira se separa de Cruz Alta","A área onde hoje fica Crissiumal era de Palmeira. Por isso os registros mais antigos da região podem estar lá.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/palmeiradasmissoes.pdf"],
-[0,"1879","L","Uma colônia militar no Alto Uruguai","O governo do Império manda criar a colônia, na região de Três Passos, perto da Argentina.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
-[0,"1913","L","Três Passos vira distrito","Fazia parte de Palmeira.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
-[0,"1930","L","Os colonos chegam a Crissiumal","Agricultores vindos de Estrela, Lajeado e Sobradinho abrem as primeiras lavouras. O nome vem da criciúma, uma taquara comum na região.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/crissiumal.pdf"],
-[0,"1944","L","Três Passos vira município","Crissiumal passa a ser distrito dele.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
-[1,"1951","C","Nasce Pedro Abel da Costa","Em 28/08, em Campo Novo, que na época fazia parte de Três Passos.","pedro","https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"],
-[1,"1954","L","Crissiumal vira município","A população votou pela separação de Três Passos.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/crissiumal.pdf"],
-[1,"1959","L","Campo Novo vira município","A cidade onde o Pedro Abel nasceu se separa de Três Passos.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
-[1,"1975","T","Nasce Leila","Em Crissiumal, filha do Pedro Abel e da Zair.","leila",""],
-[1,"1975","L","Da roça para as fábricas de calçado","Entre meados dos anos 1970 e o começo dos 1980, muita gente da região de Três Passos vai trabalhar em Campo Bom e nas cidades vizinhas.","","https://www.ihu.unisinos.br/images/stories/cadernos/ihu/012cadernosihu.pdf"],
-[1,"1980","L","Campo Bom dobra de tamanho","Passa de 16.617 moradores, em 1970, para 33.791.","","https://seer.ufrgs.br/revpgdr/article/download/91834/pdf"],
-[2,"2003","C","Morre Pedro Abel","Em 12/12. O óbito foi registrado em Campo Bom.","pedro","https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"],
-[2,"2004","T","Nasce Davi Arthur","Em Campo Bom, filho da Leila e do Jair.","davi",""],
-[2,"2017","T","Morre Leila","","leila",""]
+[0, "1874", "L", "Palmeira se separa de Cruz Alta", "As áreas de Campo Novo e Crissiumal eram de Palmeira.", "", "https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/palmeiradasmissoes.pdf"],
+[0, "1879", "C", "Nasce Juvenal, em Santa Maria", "O registro do filho do André é o mais antigo da família. Diz que o André veio de São Paulo.", "andre", "https://www.familysearch.org/ark:/61903/1:1:DSJR-N5T2"],
+[0, "1879", "L", "Uma colônia militar no Alto Uruguai", "O governo do Império manda criar a colônia, na região de Três Passos, perto da Argentina.", "", "https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
+[0, "1906", "C", "Engracio casa com Alzira", "Em 21/07, em Silveira Martins.", "engracio", "https://www.familysearch.org/ark:/61903/1:1:6FDS-5PJF"],
+[0, "1909", "C", "Nasce Fernando Neri", "Em 26/05, em Santa Maria.", "fernando", "https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8"],
+[0, "1913", "L", "Três Passos vira distrito", "Fazia parte de Palmeira.", "", "https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
+[0, "1916", "C", "Nasce Cacilda", "Em 20/12, no 2º distrito de Palmeira, que é Campo Novo.", "cacilda", "https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8"],
+[0, "1926", "C", "Morre Alzira", "Em 08/06. O Fernando tinha 17 anos.", "alzira", "https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8"],
+[1, "1930", "L", "Os colonos chegam a Crissiumal", "Agricultores vindos de Estrela, Lajeado e Sobradinho abrem as primeiras lavouras. O nome vem da criciúma, uma taquara comum na região.", "", "https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/crissiumal.pdf"],
+[1, "1933", "C", "Fernando casa com Cacilda", "Em 20/06, no livro de Catuípe, que era distrito de Santo Ângelo. Os dois moravam no Pontão de Santo Antônio.", "fernando", "https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8"],
+[1, "1944", "L", "Três Passos vira município", "Campo Novo e Crissiumal passam a ser distritos dele.", "", "https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
+[1, "1951", "C", "Nasce Pedro Abel", "Em 28/08, em Campo Novo.", "pedro", "https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"],
+[1, "1954", "L", "Crissiumal vira município", "A população votou pela separação de Três Passos.", "", "https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/crissiumal.pdf"],
+[1, "1959", "L", "Campo Novo vira município", "A cidade onde o Pedro Abel nasceu se separa de Três Passos.", "", "https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
+[1, "1971", "C", "Morre Fernando Neri", "Em 10/12, em Pérola d'Oeste, no Paraná.", "fernando", "https://www.familysearch.org/ark:/61903/1:1:848F-2XMM"],
+[1, "1975", "T", "Nasce Leila", "Em Crissiumal, filha do Pedro Abel e da Zair.", "leila", ""],
+[1, "1975", "L", "Da roça para as fábricas de calçado", "Entre meados dos anos 1970 e o começo dos 1980, muita gente da região de Três Passos vai trabalhar em Campo Bom e nas cidades vizinhas.", "", "https://www.ihu.unisinos.br/images/stories/cadernos/ihu/012cadernosihu.pdf"],
+[1, "1978", "C", "Pedro Abel registra a morte do pai", "Em 15/12, em Pérola d'Oeste, sete anos depois.", "pedro", "https://www.familysearch.org/ark:/61903/1:1:848F-2XMM"],
+[1, "1980", "L", "Campo Bom dobra de tamanho", "Passa de 16.617 moradores, em 1970, para 33.791.", "", "https://seer.ufrgs.br/revpgdr/article/download/91834/pdf"],
+[2, "1987", "C", "Morre Cacilda", "Em 10/08, em Crissiumal, aos 70 anos.", "cacilda", "https://www.familysearch.org/ark:/61903/1:1:6ZP9-7KB8"],
+[2, "2003", "C", "Morre Pedro Abel", "Em 12/12, em Campo Bom.", "pedro", "https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"],
+[2, "2004", "T", "Nasce Davi Arthur", "Em Campo Bom, filho da Leila e do Jair.", "davi", ""],
+[2, "2017", "T", "Morre Leila", "", "leila", ""]
 ];
 const CURIOSIDADES=[
-["O caminho para Campo Bom","Nos anos 1970 e 1980, muitas famílias saíram da região de Três Passos para trabalhar nas fábricas de calçado de Campo Bom, Novo Hamburgo e Sapiranga. É o mesmo caminho desta família. O motivo da mudança dela, porém, não aparece em nenhum documento."],
-["Uma cidade com nome de taquara","Crissiumal vem de criciúma, um tipo de taquara que crescia por toda a região. Em papéis antigos aparece também Criciumal."],
-["Crissiumal era maior que a sede","Em 1950, a vila de Crissiumal tinha mais moradores que a sede de Três Passos, o município de que ela fazia parte. Quatro anos depois, virou município."]
+["Os Costa vieram de São Paulo", "O André José da Costa, bisavô do Pedro Abel, era lavrador em Santa Maria e tinha nascido em São Paulo. É o que diz o registro de um filho dele, de 1879."],
+["O óbito que esperou sete anos", "O Fernando Neri morreu em 1971, em Pérola d'Oeste, no Paraná. Só em dezembro de 1978 o Pedro Abel foi ao cartório registrar a morte do pai. O tio Nicanor assinou como testemunha."],
+["Registrado dez dias antes de casar", "O Nicanor, irmão da Cacilda, nasceu em 1908, mas só foi registrado em 16/12/1931, com 23 anos. Dez dias depois ele se casou, em Campo Novo."],
+["O caminho para Campo Bom", "Nos anos 1970 e 1980, muitas famílias saíram da região de Três Passos para trabalhar nas fábricas de calçado de Campo Bom, Novo Hamburgo e Sapiranga. É o mesmo caminho desta família. O motivo da mudança dela, porém, não aparece em nenhum documento."],
+["Uma mãe com dois sobrenomes", "A Cacilda era Dornelles Batista quando solteira. Ao casar, passou a assinar Batista da Costa, mas em outros papéis aparece como Rodrigues da Costa. O pai dela era Rodrigues Batista."],
+["Uma cidade com nome de taquara", "Crissiumal vem de criciúma, um tipo de taquara que crescia por toda a região. Em papéis antigos aparece também Criciumal."],
+["Crissiumal era maior que a sede", "Em 1950, a vila de Crissiumal tinha mais moradores que a sede de Três Passos, o município de que ela fazia parte. Quatro anos depois, virou município."]
 ];
 const FALTA=[
-["Quem são os pais da Zair","É a maior lacuna da árvore. O caminho mais curto é a certidão do casamento dela com o Pedro Abel, que está no cartório de Crissiumal: livro B-14, folha 35, número 4975."],
-["Os avós do Pedro Abel","O nascimento dele, de 1951, em Campo Novo, deve trazer os nomes dos quatro avós. É o jeito de subir mais uma geração dos Costa e dos Rodrigues."],
-["Os irmãos do Pedro Abel","Ainda não há nenhum confirmado."],
-["Quando o Fernando Neri e a Cacilda morreram","Foi antes de dezembro de 2003. O óbito de cada um deve trazer também os pais deles."],
-["Quando a família foi para Campo Bom","A Leila nasceu em Crissiumal em 1975. Falta saber em que ano eles se mudaram."],
-["Nomes que faltam","As filhas da Solange e o sobrenome do Arthur, filho do Roniel."]
+["Quem são os pais da Zair", "É a maior lacuna da árvore. O caminho mais curto é a certidão do casamento dela com o Pedro Abel, que está no cartório de Crissiumal: livro B-14, folha 35, número 4975."],
+["Os irmãos do Pedro Abel", "O Fernando deixou 9 filhos, 4 deles já falecidos. Falta saber quem são. O óbito da Cacilda, no cartório de Crissiumal, pode listar todos: livro C-5, folha 192, número 1145."],
+["Quando o Pedro Abel e a Zair casaram", "A data está na mesma certidão de Crissiumal."],
+["De onde vieram os Costa, em São Paulo", "O registro de 1879 diz só São Paulo, sem a cidade. O casamento do André com a Felicissima, na paróquia de São Martinho, pode dizer mais."],
+["Por que o Fernando foi para o Paraná", "Ele morava em Pérola d'Oeste quando morreu, em 1971. Falta saber quando a família foi e quando voltou."],
+["Quando a família foi para Campo Bom", "A Leila nasceu em Crissiumal em 1975. Falta saber em que ano eles se mudaram."],
+["Nomes que faltam", "As filhas da Solange e o sobrenome do Arthur, filho do Roniel."]
 ];
 /* ==== fim dos dados ==== */
 let REF=null;const CH='familia-costa-v1';
@@ -569,11 +610,9 @@ function explorar(topo){if(!P[foco1])foco1='pedro';const id=foco1,x=P[id],E=$('#
 async function naArvore(id){if(vista!=='arvore')await abrir('arvore');else if(sel)await fechar();if(vista!=='arvore'||sel)return;marca=id;marcar();mostrar(id,true);naTela('id',id)?.focus({preventScroll:true})}
 
 /* ==== início ==== */
-const ROTA=[['Costa','família do Pedro Abel','C',[['1951','Campo Novo, RS','Nasce Pedro Abel, filho de Fernando e Cacilda.','pedro']]],
-['Rosa','família da Zair','R',[['Falta saber','Pais da Zair','Ainda não apareceu um registro com os nomes deles.','zair']]],
-['As duas juntas','desde o casamento','T',[['Sem data','Crissiumal, RS','Pedro Abel e Zair se casam. Falta a data.','zair'],['1975','Crissiumal, RS','Nasce Leila, filha do casal.','leila'],['2003','Campo Bom, RS','Morre Pedro Abel.','pedro']]]];
-const CAPA=['O caminho para Campo Bom','Uma cidade com nome de taquara'];
-const ANTIGAS=[['fernando','Costa','Fernando Neri e Cacilda, pais do Pedro Abel']];
+const ROTA=[["Costa", "família do Pedro Abel", "C", [["1879", "Santa Maria, RS", "André José, nascido em São Paulo, registra um filho.", "andre"], ["1906", "Silveira Martins, RS", "Engracio, filho de André, casa com Alzira.", "engracio"], ["1933", "Catuípe, RS", "Fernando, filho de Engracio, casa com Cacilda.", "fernando"], ["1951", "Campo Novo, RS", "Nasce Pedro Abel, filho de Fernando.", "pedro"], ["1971", "Pérola d'Oeste, PR", "Morre Fernando.", "fernando"]]], ["Rosa", "família da Zair", "R", [["Falta saber", "Pais da Zair", "Ainda não apareceu um registro com os nomes deles.", "zair"]]], ["As duas juntas", "desde o casamento", "T", [["Sem data", "Crissiumal, RS", "Pedro Abel e Zair se casam. Falta a data.", "zair"], ["1975", "Crissiumal, RS", "Nasce Leila, filha do casal.", "leila"], ["2003", "Campo Bom, RS", "Morre Pedro Abel.", "pedro"]]]];
+const CAPA=["Os Costa vieram de São Paulo", "O óbito que esperou sete anos", "Registrado dez dias antes de casar", "O caminho para Campo Bom"];
+const ANTIGAS=[["jacob", "Costa", "o mais antigo, avô do Engracio"], ["franciscorb", "Rodrigues Batista", "família do pai da Cacilda"], ["luizd", "Dornelles", "família da mãe da Cacilda"], ["antonioleal", "Leal de Oliveira", "família da Alzira, mãe do Fernando"]];
 /* barrado em ponto cruz, como nos panos de parede: r = linha vermelha, b = azul */
 const PONTO=[
 'b.b.b.b.b.b.b.b.',
@@ -605,7 +644,7 @@ $('.barra').style.backgroundImage=bordado(PONTO,5);
 for(const k in BORDADOS)document.documentElement.style.setProperty('--m-'+k,bordado(BORDADOS[k],4));
 
 /* ==== linha do tempo: [época, ano, lado, título, texto, pessoa, fonte]; C = Pedro, R = Zair, T = os dois, L = história do lugar ==== */
-const EPOCAS=[['Antes de Crissiumal ser cidade','1874 a 1950'],['Crissiumal e Três Passos','1951 a 1980'],['Campo Bom','de 1981 até hoje']];
+const EPOCAS=[['Santa Maria e Palmeira','1874 a 1929'],['Campo Novo e Crissiumal','1930 a 1980'],['Campo Bom','de 1981 até hoje']];
 let lado='';
 function linhaTempo(){$('#filtro').replaceChildren(...[['','As duas'],['C','Costa'],['R','Rosa']].map(([k,t])=>el('button',{type:'button','aria-pressed':String(lado===k),onclick:()=>{lado=k;linhaTempo();$$('#filtro button').find(b=>b.getAttribute('aria-pressed')==='true').focus({preventScroll:true})}},k?el('span',{className:'ponto t'+k}):null,t)));
  $('#tp').replaceChildren(...EPOCAS.map(([n,a],k)=>{const l=TEMPO.filter(t=>t[0]===k&&(!lado||t[2]===lado||t[2]==='T'));return l.length?el('section',{className:'epoca'},el('h3',{},n,el('small',{},a)),el('ol',{className:'tempo'},l.map(([,ano,r,t,x,i,u])=>el('li',{className:'t'+r},el('span',{className:'an'},ano),el('div',{},el('h4',{},t),el('p',{},x),
