@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>Famílias Costa e Rosa</title>
+<style>
+/* Inspiração: panos de parede bordados das cozinhas do Sul. Linha azul = pai, vermelha = mãe, amarela = quem está vendo. */
+:root{color-scheme:light;
+ --mesa:#f4f6f8;--pano:#fff;--tx:#1f2733;--tx2:#6b7686;--bd:#e3e7ec;
+ --pai:#2f68b5;--fio:#94aed6;--paif:#f2f7fd;--mae:#b8434a;--maef:#fdf4f4;--eu:#8a6a16;--euf:#fffaed;--eul:#c9a44a;
+ --ac:#2b3545;--acx:#fff;--duv:#8a5a1d;--duvf:#fdf8f0;--som:#0f172a14}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--mesa);color:var(--tx);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+h1,h2,h3{font-family:"Sitka Heading","Sitka Text",Cambria,"Noto Serif",Georgia,serif;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}a{color:var(--pai)}ul,ol{list-style:none;margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--pano);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--tx2)}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
+input,select,textarea{background:var(--pano);border:1px solid var(--tx2);border-radius:8px;padding:8px 10px;width:100%;min-height:40px}
+.so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.L{--l:var(--pai);--f:var(--paif);--t:var(--pai)}.R{--l:var(--mae);--f:var(--maef);--t:var(--mae)}.S{--l:var(--tx2);--f:var(--pano);--t:var(--tx2)}.E{--l:var(--eul);--f:var(--euf);--t:var(--eu)}
+.ponto{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--l);flex:none}
+
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px 24px;padding:12px 20px 6px;background:var(--pano);border-bottom:1px solid var(--bd)}
+#titulo{font-size:1.6rem;font-weight:600;letter-spacing:.01em;grid-column:2;text-align:center}
+header nav{display:flex;gap:2px;grid-column:3;justify-self:end}
+header nav button{border:0;border-bottom:3px solid transparent;background:none;border-radius:0;padding:8px 14px 6px;color:var(--tx2);white-space:nowrap}
+header nav button:hover{color:var(--tx)}
+header nav button[aria-current]{color:var(--tx);font-weight:600;border-bottom-color:var(--mae)}
+#corpo{flex:1;display:flex;min-height:0}
+#area{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+#ferr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 20px}
+#busca{position:relative;flex:1 1 130px;max-width:270px}
+#achados{position:absolute;z-index:30;top:calc(100% + 4px);left:0;min-width:100%;width:max-content;max-width:min(360px,80vw);max-height:300px;overflow:auto;background:var(--pano);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px var(--som);padding:4px}
+#achados li{padding:7px 10px;border-radius:7px;cursor:pointer;line-height:1.3}#achados li[aria-selected=true],#achados li:hover{background:var(--mesa)}
+#achados small{display:block;color:var(--tx2)}
+.vista{flex:1;min-height:0;overflow:auto;padding:22px 20px 60px}
+.vista>*{max-width:1180px;margin-inline:auto}
+
+/* árvore: antepassados acima, filhos abaixo, cada nível um passo para a direita */
+#v-arvore{background:var(--pano);border-top:1px solid var(--bd);padding-top:12px}
+#mundo{max-width:680px}#mundo>.sub{margin-bottom:14px}#mundo>.no+.no{margin-top:24px}
+.cima>li,.baixo>li{--pas:max(4px,calc(18px - 2px*var(--nv)));--x:calc(var(--pas)*.45);position:relative;padding-left:var(--pas)}
+.cima>li{padding-bottom:10px}.baixo>li{padding-top:10px}
+.cima,.corpo{position:relative}
+/* linhas: o canto que chega em cada cartão e o traço que segue até o próximo */
+.cima>li+li::before,.baixo>li:not(:last-child)::before,li>.no>.cima::before,li>.no>.corpo::before{content:"";position:absolute;left:calc(var(--x) - var(--pas));top:0;bottom:0;border:0 solid var(--fio);border-left-width:2px}
+.cima>li+li::before,.baixo>li:not(:last-child)::before{left:var(--x)}
+.cima>li>.no>.cima::before{content:none}.baixo>li>.no>.cima::before{top:-18px}
+li>.no>.corpo::before{width:calc(var(--pas) - var(--x))}
+.baixo>li>.no>.corpo::before{top:-18px;bottom:auto;height:42px;border-bottom-width:2px;border-bottom-left-radius:min(8px,var(--pas))}
+.cima>li>.no>.corpo::before{top:22px;bottom:-18px;border-top-width:2px;border-top-left-radius:min(8px,var(--pas))}
+.cartao{position:relative;z-index:1;max-width:520px;background:var(--f);border:1.5px solid var(--l);border-radius:9px;overflow:hidden;box-shadow:0 1px 3px var(--som)}
+.cartao.duv{border-style:dashed;background:var(--pano)}
+.cartao.lado{display:flex}.gente{flex:1;min-width:0}
+.tit{font-size:13px;font-weight:600;color:var(--tx2);padding:5px 12px 0}
+.um{display:flex}.um+.um{border-top:1px solid var(--bd)}.um.E{background:var(--euf)}
+.cartao button{border:0;border-radius:0;background:none;min-height:46px;line-height:1.25}.cartao button:hover{background:var(--mesa)}.cartao button:focus-visible{outline-offset:-3px}
+.c{flex:1;min-width:0;text-align:left;padding:5px 12px}
+.c .nm{display:block;font-weight:600;overflow-wrap:anywhere}.c .sb{display:flex;flex-wrap:wrap;gap:0 10px;font-size:13px;color:var(--tx2)}
+.cartao .c.sel{background:var(--euf);box-shadow:inset 0 0 0 3px var(--tx)}
+.cartao .abre{flex:none;color:var(--pai);font-size:14px;font-weight:600;padding:5px 12px;border-left:1px solid var(--bd)}
+.cartao>.abre{display:block;width:100%;text-align:left;border-left:0;border-top:1px solid var(--bd)}
+.cartao.lado>.abre{width:92px;text-align:center;padding:5px 6px;border-top:0;border-left:1px solid var(--bd)}
+.novo>.no>.corpo>.cartao{animation:surge .5s ease-out}@keyframes surge{from{opacity:.15}}
+.duvt{color:var(--duv);font-weight:600}.mem{color:var(--tx2);display:inline-flex;gap:5px;align-items:center}.mem svg{width:11px;height:11px;flex:none}
+#recolher{margin-left:auto;white-space:nowrap}
+
+/* gerações */
+.ger{border-top:1px solid var(--bd);padding:6px 0}.ger:first-child{border-top:0}
+.ger summary{display:flex;align-items:center;gap:4px 12px;min-height:48px;cursor:pointer;list-style:none}.ger summary::-webkit-details-marker{display:none}
+.ger summary::after{content:"+";margin-left:auto;padding:0 6px;font-size:1.3rem;color:var(--pai)}.ger[open]>summary::after,.ger details[open]>summary::after{content:"−"}
+.ger h2{font-size:1.3rem}.ger summary span{color:var(--tx2);font-size:.9rem;white-space:nowrap}.ger>.lados{padding:4px 0 14px}
+.lados{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px 22px}
+.lados h3{font:600 .9rem "Segoe UI",system-ui,sans-serif;color:var(--t);margin-bottom:7px}.lados summary h3{margin:0}
+.ln{display:block;width:100%;text-align:left;line-height:1.35;background:var(--f);border:1px solid var(--l);border-left-width:5px;margin-bottom:7px;padding:8px 12px}
+.ln.duv{border-style:dashed;border-left-style:solid;background:var(--pano)}.ln.sel{outline:3px solid var(--tx)}
+.ln b{font-weight:600;display:block;overflow-wrap:anywhere}.ln small{display:block;font-size:.84rem;color:var(--tx2)}.ln small.sb{color:var(--t)}.ln small.duvt{color:var(--duv)}
+
+/* histórias */
+.estreita{max-width:760px}
+.vista h2.tt{font-size:1.6rem;margin-bottom:6px}.sub{color:var(--tx2)}
+
+
+.acoes{background:var(--pano);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-top:22px}
+.acoes h3{font-size:1.15rem;margin-bottom:4px}.acoes+.acoes{margin-top:12px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sec{border-top:1px solid var(--bd)}.sec>summary{display:flex;align-items:center;gap:12px;padding:14px 0;font-weight:600;font-size:1.1rem;cursor:pointer;list-style:none}.sec>summary::-webkit-details-marker{display:none}.sec>summary::before{content:"+";width:1em;color:var(--tx2)}.sec[open]>summary::before{content:"−"}.sec>summary span{flex:1}.sec>summary small{color:var(--tx2);font-weight:400;font-size:.9rem}.sec ol{list-style:none;padding:0;margin:0 0 10px}
+#fita{height:18px;flex:none;background:var(--pano) var(--m-fita) repeat-x 50% 3px;border-bottom:1px solid var(--bd)}
+.tt{display:flex;align-items:center;gap:14px}.tt::before{content:"";width:50px;height:50px;flex:none;background:var(--m) center/contain no-repeat}
+.pq{display:none}
+#filtro button[aria-pressed=true]{background:var(--ac);color:var(--acx);border-color:var(--ac)}#filtro button{display:flex;align-items:center;gap:8px}
+.tC{--l:var(--pai)}.tR{--l:var(--mae)}.tT{--l:var(--eul)}.tL{--l:var(--tx2)}
+.leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:12px;font-size:.9rem}.leg .tL{background:none;border:2px solid var(--l);margin-left:12px}
+.epoca{margin-top:26px}.epoca h3{font-size:1.2rem}.epoca h3 small{font:400 .9rem "Segoe UI",system-ui,sans-serif;color:var(--tx2);margin-left:8px;white-space:nowrap}
+.tempo{margin-top:8px}.tempo li{position:relative;display:grid;grid-template-columns:3em minmax(0,1fr);gap:0 38px;padding:11px 0}
+.tempo li::before{content:"";position:absolute;left:calc(3em + 18px);top:0;bottom:0;border-left:2px solid var(--bd)}.tempo li:first-child::before{top:18px}.tempo li:last-child::before{bottom:calc(100% - 18px)}
+.tempo li::after{content:"";position:absolute;left:calc(3em + 12px);top:16px;width:14px;height:14px;border-radius:50%;background:var(--l);box-shadow:0 0 0 3px var(--mesa)}.tempo li.tL::after{background:var(--mesa);border:2px solid var(--l)}
+.tempo .an{font-weight:600;font-variant-numeric:tabular-nums}.tempo h4{margin:0;font-size:1rem;font-weight:600}.tempo p{color:var(--tx2);overflow-wrap:anywhere}
+.tempo .lk{display:flex;flex-wrap:wrap;gap:0 18px}.tempo .lk button{border:0;background:none;padding:4px 0;min-height:36px;color:var(--pai);text-decoration:underline;text-underline-offset:3px}.tempo .lk a{display:inline-flex;align-items:center;min-height:36px;text-underline-offset:3px}
+.pista{padding:18px 0;border-top:1px solid var(--bd)}.pista h3{font-size:1.15rem}.pista p{margin-top:5px;overflow-wrap:anywhere}
+.grau{font-size:.88rem;color:var(--duv);font-weight:600}
+
+/* painel da pessoa */
+#painel{width:370px;flex:none;background:var(--pano);border-left:1px solid var(--bd);overflow:auto;padding:18px 20px 30px;position:relative;overscroll-behavior:contain}
+#painel h2{font-size:1.5rem;padding-right:44px;overflow-wrap:anywhere}#painel h2:focus{outline:none}
+#painel h3{font:600 .88rem "Segoe UI",system-ui,sans-serif;color:var(--tx2);margin:16px 0 6px}
+#fechar{position:absolute;top:12px;right:14px;width:40px;padding:0;font-size:1.3rem;line-height:1}
+.rel{color:var(--t);font-weight:600;padding-right:44px}
+.duvb{background:var(--duvf);border:1.5px dashed var(--duv);border-radius:9px;padding:9px 12px;margin-top:12px;font-size:.93rem;overflow-wrap:anywhere}.duvb b{color:var(--duv);display:block}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 14px;font-size:.95rem}dt{color:var(--tx2)}dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}dd.nada{color:var(--tx2);font-style:italic}
+.obs{margin-bottom:14px}.obs p{font-size:.95rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.cam{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.cam button{min-height:32px;padding:2px 10px;background:var(--f);border-color:var(--l);font-size:.9rem}
+.pes{display:block;width:100%;text-align:left;margin-bottom:6px;line-height:1.3;border:1px solid var(--bd);border-left:5px solid var(--l);padding:7px 11px;overflow-wrap:anywhere}.pes small{display:block;color:var(--tx2)}
+.mais{border-style:dashed;border-color:var(--tx2);background:none}.pes.mais{border-left-width:1px}
+#painel label{display:block;margin:12px 0;font-size:.92rem}.duo{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.erro{color:var(--duv);font-weight:600}
+dialog{background:var(--pano);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:22px;width:min(480px,92vw)}dialog::backdrop{background:#0009}
+#aviso{position:fixed;z-index:60;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ac);color:var(--acx);padding:10px 18px;border-radius:10px;max-width:90vw}#aviso:empty{display:none}
+
+/* explorar */
+#ex{max-width:620px}#v-exp{padding-top:12px}
+.rol{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;position:relative;padding:3px;align-items:center;overscroll-behavior-x:contain}.rol::-webkit-scrollbar{display:none}
+.rol button{flex:none;border-radius:20px;white-space:nowrap;padding:6px 14px;font-size:.92rem}
+.lin{gap:2px;margin-top:6px}.lin button{border:0;background:none;padding:6px 7px;color:var(--pai)}.lin button[aria-current]{color:var(--tx);font-weight:700}.lin span{color:var(--tx2);flex:none}
+.bl{margin-top:18px}.bl h3,.bl summary{font:600 .9rem "Segoe UI",system-ui,sans-serif;color:var(--tx2);margin:0 4px 6px}
+.bl summary{cursor:pointer;color:var(--pai);display:flex;align-items:center;min-height:44px;margin-bottom:0}.bl summary::after{content:"+";margin-left:auto;font-size:1.2rem;font-weight:400}.bl[open] summary::after{content:"−"}
+.lst{background:var(--pano);border:1px solid var(--bd);border-radius:12px;overflow:hidden}.lst li+li{border-top:1px solid var(--bd)}
+.lx{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:0;background:none;text-align:left;padding:7px 14px;min-height:48px;line-height:1.3}.lx:hover{background:var(--mesa)}.lx:focus-visible{outline-offset:-3px}
+.lx>span:first-child{flex:1;min-width:0}.lx b{font-weight:600;display:block;overflow-wrap:anywhere}.lx small{display:block;color:var(--tx2);font-size:.85rem}.lx small:empty{display:none}.lx i{font-style:normal}.lx .seta{color:var(--tx2);font-size:1.2rem;line-height:1}.lx.eu{background:var(--euf)}
+.fx{background:var(--pano);border:1px solid var(--bd);border-top:3px solid var(--pai);border-radius:12px;padding:14px 16px;margin-top:6px}.fx:focus{outline:none}
+.fx h2{font-size:1.45rem;overflow-wrap:anywhere}.fx .rel{color:var(--pai);padding:0;margin-top:2px}.fx .dd{color:var(--tx2)}.fx .mem{margin-left:10px}.fx .fila{margin-top:12px}
+.quem{border-top:1px solid var(--bd);padding-top:6px}.quem p{color:var(--tx2);font-size:.9rem;margin:0 4px 8px}
+#ir{width:auto;flex:0 1 190px}
+
+/* início */
+#casa{grid-column:1;grid-row:1;justify-self:start;border:0;background:none;color:var(--pai);font-weight:600;padding:8px 6px}
+#v-ini{padding:0 0 60px}#v-ini>.capa{max-width:none}
+.capa{background:var(--pano);border-bottom:1px solid var(--bd);padding-bottom:40px;text-align:center}
+.barra{height:75px;margin-bottom:34px;background-repeat:repeat-x;background-position:calc(50% + 12.5px) 0}
+.capa h2{font-size:clamp(1.75rem,1.1rem + 2.9vw,3rem);max-width:17em;margin:0 auto;padding:0 20px}
+.capa>p{color:var(--tx2);max-width:34em;margin:12px auto 0;padding:0 20px}
+.busca1{max-width:460px;margin:24px auto 0;padding:0 20px;text-align:left}.busca1 label{display:block;font-weight:600;margin-bottom:6px}
+.busca1 #busca{max-width:none}.busca1 input{min-height:50px}.busca1 #achados{max-width:100%}
+.capa .fila{justify-content:center;padding:0 20px}.capa .fila button{min-height:48px;padding:8px 22px}
+.parte{max-width:980px;margin:38px auto 0;padding:0 20px}.parte>h2{font-size:1.45rem;margin-bottom:14px}
+.rota li{position:relative;padding-left:26px}.rota li::before{content:"";position:absolute;left:5px;top:0;bottom:0;border-left:2px solid var(--bd)}
+.rota li:first-child::before{top:24px}.rota li:last-child::before{bottom:calc(100% - 24px)}
+.rota li::after{content:"";position:absolute;left:0;top:18px;width:12px;height:12px;border-radius:50%;background:var(--l);box-shadow:0 0 0 3px var(--mesa)}
+.rota button{display:block;width:100%;border:0;background:none;text-align:left;padding:9px 10px;line-height:1.35}.rota button:hover{background:var(--pano)}
+.rota b{display:block;font-weight:600}.rota span{color:var(--tx2);font-size:.93rem}
+.dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 28px;align-items:start}
+#rota{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.dois h3.fam{font:600 1.15rem/1.25 "Sitka Heading","Sitka Text",Cambria,"Noto Serif",Georgia,serif;color:var(--tx);margin:0 0 6px}.fam small{display:block;font:400 .9rem "Segoe UI",system-ui,sans-serif;color:var(--tx2)}
+.dois h3{font:600 .9rem "Segoe UI",system-ui,sans-serif;color:var(--tx2);margin:0 4px 6px}
+.conto{border-top:1px solid var(--bd);padding:14px 0}.conto h3{font-size:1.12rem}.conto p{margin-top:4px;max-width:65ch}
+@media(max-width:1460px){#casa{position:absolute;left:14px;top:8px;z-index:1}header{position:relative;grid-template-columns:1fr}#titulo,header nav{grid-column:1;justify-self:center}}
+@media(max-width:760px){
+ html{font-size:15px}body{font-size:1rem}input,select,textarea{font-size:16px}
+ header{padding:7px 14px}#titulo{font-size:1.4rem}
+ body{padding-bottom:calc(51px + env(safe-area-inset-bottom))}
+ header nav{position:fixed;z-index:35;inset:auto 0 0 0;background:var(--pano);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);justify-content:space-around;justify-self:stretch;gap:0}
+ header nav button{flex:1 1 0;padding:4px 0;font-size:clamp(.7rem,3.3vw,.82rem);min-height:50px;border-bottom:0;border-top:3px solid transparent}header nav button[aria-current]{border-top-color:var(--mae)}
+ .gd{display:none}.pq{display:inline}#fita{height:15px;background-position:50% 1px}
+ .tt{gap:10px}.tt::before{width:40px;height:40px}.tempo li{gap:0 32px}.tempo li::before{left:calc(3em + 13px)}.tempo li::after{left:calc(3em + 7px)}.tempo .lk button,.tempo .lk a{min-height:44px}#filtro button{flex:1 1 auto;justify-content:center;padding:6px 10px}
+ button,input,select,summary{min-height:44px}#fechar{width:44px;height:44px}.cam button{min-height:44px;min-width:44px}.pista a{display:inline-block;padding:10px 0}
+ #aviso{bottom:calc(72px + env(safe-area-inset-bottom))}
+ #ir{flex:0 1 44%;width:0;min-width:0;padding:6px 8px}
+ #ferr{padding:7px 14px;gap:8px}#busca{max-width:none}#achados{max-width:calc(100vw - 28px)}
+ .vista{padding:14px 14px 40px}#v-ini{padding:0 0 40px}.barra{margin-bottom:24px}.capa{padding-bottom:28px}.capa .fila button{flex:1;padding:8px 10px}.parte{margin-top:30px;padding:0 14px}#casa{left:-8px;top:-6px;height:36px;min-height:36px;padding:4px 6px;font-size:.95rem}#v-exp{padding-top:2px}.lin{margin-top:0}.lin button{min-height:40px;font-size:.88rem;padding:4px 6px}.bl{margin-top:14px}.fx{padding:12px 14px}.fx h2{font-size:1.3rem}.fx .fila button{flex:1;min-height:42px;padding:6px}
+ .ln{border-width:0 0 1px 3px;border-radius:0;margin:0;padding:7px 12px;background:var(--pano);border-bottom-color:var(--bd)}.ln .fa{display:none}.ger h2{font-size:1.1rem}.vista h2.tt{font-size:1.3rem}.acoes{padding:14px}.pista{padding:14px 0}.pista h3{font-size:1.05rem}
+ #recolher{position:absolute;z-index:5;right:12px;bottom:12px;box-shadow:0 2px 8px var(--som)}#v-arvore{padding-bottom:72px}
+ /* com a pessoa aberta embaixo, sobra espaço para o cartão dela subir */
+ #corpo:has(#painel:not([hidden])) #v-arvore{padding-bottom:78dvh}#corpo:has(#painel:not([hidden])) #recolher{display:none}
+ #painel{position:fixed;z-index:40;inset:auto 0 0 0;width:auto;max-height:72dvh;padding:14px 16px 24px;border:0;border-top:3px solid var(--tx);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px var(--som)}
+ #painel.alto{max-height:88dvh}}
+@media(min-width:761px){.rol{flex-wrap:wrap}.cima>li,.baixo>li{--pas:max(16px,calc(34px - 2px*var(--nv)))}.cartao.lado>.abre{width:120px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="titulo"><span class="so">Famílias </span>Costa e Rosa</h1>
+<button id="casa" type="button"><span aria-hidden="true">‹ </span>Início</button>
+<nav aria-label="Partes da página">
+<button data-v="exp">Explorar</button><button data-v="arvore">Árvore</button><button data-v="ger">Gerações</button><button data-v="tempo" aria-label="Linha do tempo"><span class="gd">Linha do tempo</span><span class="pq">Tempo</span></button><button data-v="pis">Histórias</button>
+</nav>
+</header>
+<div id="fita" aria-hidden="true"></div>
+<div id="corpo">
+<main id="area">
+<div id="ferr">
+<select id="ir" aria-label="Ir para uma parte da família"></select>
+<div id="busca"><input id="nome" type="search" placeholder="Buscar nome" aria-label="Buscar pessoa pelo nome" role="combobox" aria-expanded="false" aria-controls="achados" aria-autocomplete="list" autocomplete="off"><ul id="achados" role="listbox" aria-label="Pessoas encontradas" hidden></ul></div>
+<button id="recolher" type="button" hidden>Recolher tudo</button>
+</div>
+<section id="v-ini" class="vista" aria-label="Início" hidden>
+<div class="capa"><div class="barra" aria-hidden="true"></div>
+<h2>De Crissiumal a Campo Bom, no Rio Grande do Sul</h2><p id="resumo"></p>
+<div class="busca1" id="busca1"><label for="nome">Procure alguém das famílias</label></div>
+<div class="fila"><button type="button" class="p" data-ir="arvore">Ver a árvore</button><button type="button" data-ir="ger">Lista por geração</button></div></div>
+<div class="parte"><h2>O caminho das duas famílias</h2><div class="dois" id="rota"></div><div class="fila"><button type="button" data-ir="tempo">Ver a linha do tempo completa</button></div></div>
+<div class="parte"><h2>Escolha uma parte da família</h2><div class="dois" id="ramos"></div></div>
+<div class="parte"><h2>Histórias</h2><div id="contos"></div><div class="fila"><button type="button" data-ir="pis">Ver todas as histórias</button></div></div>
+<div class="parte"><h2>O que falta descobrir</h2><div id="faltas"></div></div>
+</section>
+<section id="v-exp" class="vista" aria-label="Explorar a família"><div id="ex"></div></section>
+<section id="v-arvore" class="vista" aria-label="Árvore da família" hidden><h2 class="tt" style="--m:var(--m-arvore)">Árvore das famílias</h2><div id="mundo"></div></section>
+<section id="v-ger" class="vista" aria-label="Família por geração" hidden></section>
+<section id="v-tempo" class="vista" aria-label="Linha do tempo" hidden><div class="estreita"><h2 class="tt" style="--m:var(--m-casa)">Linha do tempo</h2><p class="sub">As famílias Costa e Rosa e as cidades onde viveram. Veja as duas juntas ou uma de cada vez.</p><div class="fila" id="filtro" role="group" aria-label="Lado da família"></div><p class="sub leg"><span class="ponto tT"></span>as duas famílias <span class="ponto tL"></span>história das cidades</p><div id="tp"></div></div></section>
+<section id="v-pis" class="vista" aria-label="Histórias" hidden><div class="estreita"><h2 class="tt" style="--m:var(--m-ave)">Histórias das famílias</h2><p class="sub" style="margin-bottom:16px">O que veio da família e dos registros públicos.</p><div id="ps"></div>
+<div class="acoes"><h3>Guardar uma cópia</h3><p>Se você corrigir um dado ou adicionar alguém, isso fica só no seu aparelho. Salve um backup para não perder.</p><div class="fila"><button id="exportar">Salvar backup</button><button id="importar">Abrir backup</button><input type="file" id="arq" accept=".json" aria-label="Arquivo de backup" hidden></div></div>
+</div></section>
+</main>
+<aside id="painel" aria-label="Pessoa escolhida" hidden></aside>
+</div>
+<div id="aviso" role="status"></div>
+<dialog id="dlg"></dialog>
+<script>
+/* p = [pai, mãe]; par = cônjuges; vivo: true, false ou null (não sei) */
+const BASE=[
+{"id":"pedro","n":"Pedro Abel da Costa","vivo":false,"g":"m","p":["fernando","cacilda"],"par":["zair"],"nasc":"Por volta de 1951","fal":"12/12/2003","obs":"O óbito foi registrado em Campo Bom, RS, e traz os nomes dos pais: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
+{"id":"zair","n":"Zair Rosa da Costa","vivo":true,"g":"f","p":[null,null],"obs":"Solteira, era da Rosa. Falta descobrir os pais, o ano e a cidade em que ela nasceu."},
+{"id":"fernando","n":"Fernando Neri da Costa","vivo":null,"g":"m","p":[null,null],"par":["cacilda"],"obs":"Pai do Pedro Abel, segundo o óbito dele, de 2003: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
+{"id":"cacilda","n":"Cacilda Rodrigues da Costa","vivo":null,"g":"f","p":[null,null],"obs":"Mãe do Pedro Abel, segundo o óbito dele, de 2003: https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"},
+{"id":"leila","n":"Leila Rosa da Costa Muller","vivo":false,"g":"f","p":["pedro","zair"],"par":["jair"],"nasc":"1975","fal":"2017","local":"Crissiumal, RS"},
+{"id":"solange","n":"Solange Rosa da Costa","vivo":null,"g":"f","p":["pedro","zair"],"obs":"Também tem filhas. Faltam os nomes delas."},
+{"id":"roniel","n":"Roniel André Rosa da Costa","vivo":null,"g":"m","p":["pedro","zair"]},
+{"id":"jair","n":"Jair José Muller","vivo":true,"g":"m","p":[null,null],"nasc":"1971","local":"Céu Azul, PR","obs":"A família dele está no site das famílias Muller e Wuaden: https://syntaxdavi.github.io/HierarquiaFamiliar/"},
+{"id":"edson","n":"Edson Matiola","vivo":false,"g":"m","p":[null,null]},
+{"id":"daniela","n":"Daniela Cássia Muller","vivo":true,"g":"f","p":["jair","leila"],"nasc":"1993"},
+{"id":"davi","n":"Davi Arthur Muller","vivo":true,"g":"m","p":["jair","leila"],"nasc":"2004","local":"Campo Bom, RS"},
+{"id":"samuel","n":"Samuel Felipe Matiola","vivo":true,"g":"m","p":["edson","leila"]},
+{"id":"nicolas","n":"Nicolas Matiola","vivo":true,"g":"m","p":["edson","leila"]},
+{"id":"bernardo","n":"Bernardo Otto","vivo":null,"g":"m","p":[null,"solange"]},
+{"id":"pedroh","n":"Pedro Henrique da Costa","vivo":null,"g":"m","p":[null,"solange"]},
+{"id":"arthur","n":"Arthur","vivo":null,"g":"m","p":["roniel",null],"ded":"Falta o sobrenome."},
+{"id":"levi","n":"Levi","vivo":true,"g":"m","p":[null,"daniela"]},
+{"id":"iara","n":"Iara","vivo":true,"g":"f","p":[null,"daniela"]},
+{"id":"helena","n":"Helena","vivo":true,"g":"f","p":[null,"daniela"]}
+];
+const PISTAS=[
+{"t":"Os pais do Pedro Abel","g":"Registro de óbito","x":"O óbito, de 12/12/2003, registrado em Campo Bom, diz que ele era filho de Fernando Neri da Costa e Cacilda Rodrigues da Costa.","f":[["Óbito de 2003","https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"]]},
+{"t":"Lila Costa da Silva, talvez irmã do Pedro Abel","g":"Só uma pista, fora da árvore","x":"Ela morreu em 17/10/1979, aos 43 anos, e a mãe também se chamava Cacilda Rodrigues da Costa. O registro não traz o nome do pai, então pode ser outra família.","f":[["Óbito de 1979","https://www.familysearch.org/ark:/61903/1:1:6ZY1-SZDD"]]}
+];
+const TEMPO=[
+[0,"1874","L","Palmeira se separa de Cruz Alta","A área onde hoje fica Crissiumal era de Palmeira. Por isso os registros mais antigos da região podem estar lá.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/palmeiradasmissoes.pdf"],
+[0,"1879","L","Uma colônia militar no Alto Uruguai","O governo do Império manda criar a colônia, na região de Três Passos, perto da Argentina.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
+[0,"1913","L","Três Passos vira distrito","Fazia parte de Palmeira.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
+[0,"1930","L","Os colonos chegam a Crissiumal","Agricultores vindos de Estrela, Lajeado e Sobradinho abrem as primeiras lavouras. O nome vem da criciúma, uma taquara comum na região.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/crissiumal.pdf"],
+[0,"1944","L","Três Passos vira município","Crissiumal passa a ser distrito dele.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/trespassos.pdf"],
+[1,"1951","C","Nasce Pedro Abel da Costa","O ano é aproximado.","pedro","https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"],
+[1,"1954","L","Crissiumal vira município","A população votou pela separação de Três Passos.","","https://biblioteca.ibge.gov.br/visualizacao/dtb/riograndedosul/crissiumal.pdf"],
+[1,"1975","T","Nasce Leila","Em Crissiumal, filha do Pedro Abel e da Zair.","leila",""],
+[1,"1975","L","Da roça para as fábricas de calçado","Entre meados dos anos 1970 e o começo dos 1980, muita gente da região de Três Passos vai trabalhar em Campo Bom e nas cidades vizinhas.","","https://www.ihu.unisinos.br/images/stories/cadernos/ihu/012cadernosihu.pdf"],
+[1,"1980","L","Campo Bom dobra de tamanho","Passa de 16.617 moradores, em 1970, para 33.791.","","https://seer.ufrgs.br/revpgdr/article/download/91834/pdf"],
+[2,"2003","C","Morre Pedro Abel","Em 12/12. O óbito foi registrado em Campo Bom.","pedro","https://www.familysearch.org/ark:/61903/1:1:6NFT-DJWZ"],
+[2,"2004","T","Nasce Davi Arthur","Em Campo Bom, filho da Leila e do Jair.","davi",""],
+[2,"2017","T","Morre Leila","","leila",""]
+];
+const CURIOSIDADES=[
+["O caminho para Campo Bom","Nos anos 1970 e 1980, muitas famílias saíram da região de Três Passos para trabalhar nas fábricas de calçado de Campo Bom, Novo Hamburgo e Sapiranga. É o mesmo caminho desta família. O motivo da mudança dela, porém, não aparece em nenhum documento."],
+["Uma cidade com nome de taquara","Crissiumal vem de criciúma, um tipo de taquara que crescia por toda a região. Em papéis antigos aparece também Criciumal."],
+["Crissiumal era maior que a sede","Em 1950, a vila de Crissiumal tinha mais moradores que a sede de Três Passos, o município de que ela fazia parte. Quatro anos depois, virou município."]
+];
+const FALTA=[
+["Quem são os pais da Zair","É a maior lacuna da árvore. A certidão de nascimento de um dos filhos dela deve trazer os nomes, porque costuma citar os quatro avós."],
+["O casamento do Pedro Abel com a Zair","Falta saber quando e onde foi."],
+["Os irmãos do Pedro Abel","Ainda não há nenhum confirmado."],
+["Os pais do Fernando Neri e da Cacilda","O óbito de cada um deve trazer os nomes, mas falta encontrar."],
+["Nomes que faltam","As filhas da Solange e o sobrenome do Arthur, filho do Roniel."]
+];
+/* ==== fim dos dados ==== */
+let REF=null;const CH='familia-costa-v1';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={ed:{},ad:[]};
+try{const o=JSON.parse(localStorage.getItem(CH)||'{}');if(o&&typeof o==='object')S=Object.assign(S,o)}catch(e){}
+let tAviso;const avisar=t=>{$('#aviso').textContent=t;clearTimeout(tAviso);tAviso=setTimeout(()=>$('#aviso').textContent='',4500)};
+const salvar=()=>{try{localStorage.setItem(CH,JSON.stringify(S))}catch(e){avisar('O navegador não deixou salvar. Use "Salvar backup" em Histórias.')}};
+/* todo texto entra por append/textContent, nunca como HTML */
+const el=(t,a={},...f)=>{const e=document.createElement(t);for(const k in a)if(a[k]!=null)k in e&&k!=='list'?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...f.flat().filter(x=>x!=null));return e};
+const NS='http://www.w3.org/2000/svg';
+const sv=(t,a={},...f)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);e.append(...f);return e};
+
+/* ==== florzinha de "em memória" ==== */
+const xis=(x,y)=>`M${x+.15} ${y+.15}l.7 .7m0 -.7l-.7 .7`;
+const pts=(lin,x0=0,y0=0)=>lin.map((l,y)=>[...l].map((c,x)=>c==='#'?xis(x+x0,y+y0):'').join('')).join('');
+const FL=["#.#.#","#####",".###.","..#..","..#.."];
+const flor=()=>sv('svg',{viewBox:'0 0 5 5','aria-hidden':'true'},sv('path',{d:pts(FL),stroke:'currentColor','stroke-width':.42,fill:'none'}));
+/* ==== pessoas e parentesco ==== */
+/* pessoa adicionada no aparelho que depois entrou na árvore: junta as duas, para não aparecer repetida */
+function juntar(){const nm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().split(/\s+/)[0],troca={};
+ for(const a of S.ad){const e=S.ed[a.id]||{},p=(e.p||a.p||[]).filter(Boolean);if(p.length<2)continue;const n=nm(e.n||a.n);
+  const g=BASE.filter(b=>p.every(q=>(b.p||[]).includes(q))&&[b.n,...(b.ap||[])].some(v=>nm(v)===n));if(g.length===1)troca[a.id]=g[0].id}
+ const ids=Object.keys(troca);if(!ids.length)return;const r=q=>troca[q]||q;
+ S.ad=S.ad.filter(a=>!troca[a.id]);
+ for(const i of ids){const {n,p,...o}=S.ed[i]||{};delete S.ed[i];for(const c in o)if(o[c]===''||o[c]==null)delete o[c];if(Object.keys(o).length)S.ed[troca[i]]={...o,...S.ed[troca[i]]}}
+ for(const o of [...S.ad,...Object.values(S.ed)]){if(o.p)o.p=o.p.map(r);if(o.par)o.par=[...new Set(o.par.map(r))]}
+ S.eu=r(S.eu)}
+let P={},GER={},LADO={},REL={};
+const nsei=v=>/^n[ãa]o sei\b/i.test(v||'');
+function montar(){juntar();P={};const add=new Set(S.ad.map(a=>a.id));
+ for(const b of [...BASE,...S.ad]){const e=S.ed[b.id]||{},x={...b,...e};
+  // campo vazio ou "não sei" salvo antes não esconde um dado novo da pesquisa; " " marca um campo apagado de propósito
+  for(const c of ['nasc','fal','local','obs','n']){if((e[c]===''||nsei(e[c]))&&b[c])x[c]=b[c];x[c]=nsei(x[c])?'':String(x[c]??'').trim()}
+  x.n=x.n||b.n||'Sem nome';const bp=b.p||[];
+  x.p=[0,1].map(k=>e.p&&e.p[k]&&(add.has(e.p[k])||!bp[k])?e.p[k]:bp[k]||null);x.par=[...(e.par||b.par||[])];P[b.id]=x}
+ for(const x of Object.values(P)){x.p=x.p.map(q=>q&&P[q]&&q!==x.id?q:null);x.par=x.par.filter(q=>P[q]&&q!==x.id)}
+ REF=P[S.eu]?S.eu:null;percorrer();ramo();ramificar();REL={};for(const i in P)REL[i]=REF?parentesco(i):neutro(i)}
+const todos=()=>Object.values(P),filhos=id=>todos().filter(x=>x.p.includes(id));
+const casado=(a,b)=>P[a].par.includes(b)||P[b].par.includes(a);
+const conj=id=>{const s=new Set(P[id].par);for(const x of todos())if(x.par.includes(id))s.add(x.id);filhos(id).forEach(f=>f.p.forEach(q=>q&&q!==id&&s.add(q)));return[...s]};
+const irmaos=id=>{const p=P[id].p.filter(Boolean);return todos().filter(x=>x.id!==id&&x.p.some(q=>q&&p.includes(q)))};
+const prim=id=>P[id].n.split(/\s+/)[0];
+/* nome curto: usa dois nomes quando o primeiro se repete entre os descendentes do Pedro e da Zair e seus pares */
+const perto=i=>RAM[i]!=='C'&&RAM[i]!=='R';
+const curto=id=>perto(id)&&todos().some(x=>x.id!==id&&perto(x.id)&&prim(x.id)===prim(id))?P[id].n.split(/\s+/).filter(t=>!/^d[aeo]s?$/i.test(t)).slice(0,2).join(' '):prim(id);
+function andarDe(r){const G={[r]:0},A={[r]:null},f=[r];
+ const vai=(i,de,g)=>{if(i&&!(i in G)){G[i]=g;A[i]=de;f.push(i)}};
+ for(const i of f){P[i].p.forEach(q=>vai(q,i,G[i]+1));filhos(i).forEach(x=>vai(x.id,i,G[i]-1));conj(i).forEach(c=>casado(i,c)&&vai(c,i,G[i]))}
+ return[G,A]}
+let RG={},RP={},RL={},RAM={};
+/* GER conta a partir do Pedro e da Zair, que são sempre a geração 2; RG e RP são do ponto de vista de quem olha */
+function percorrer(){[GER]=andarDe('pedro');for(const i in GER)GER[i]+=2;[RG,RP]=andarDe(REF||'pedro')}
+const segue=(A,id)=>{if(!(id in A))return[];const r=[];for(let i=id;i;i=A[i])r.unshift(i);return r};
+const ligacao=id=>segue(RP,id);
+const descende=id=>{const s=new Set([id]);for(const i of s)filhos(i).forEach(f=>s.add(f.id));return s};
+function ramo(){LADO={};for(const i in P)LADO[i]=i===REF?'E':'L';
+ const espalha=(c,topo)=>{const f=Object.keys(c);for(const i of f)for(const x of [...filhos(i).map(a=>a.id),...conj(i),...P[i].p.filter(Boolean)])if(!c[x]&&!topo.has(x)){c[x]=c[i];f.push(x)}return c};
+ // lado paterno ou materno de quem olha
+ RL={};if(REF){const sobe=(i,l)=>{if(!i||RL[i])return;RL[i]=l;P[i].p.forEach(q=>sobe(q,l))};sobe(P[REF].p[0],'L');sobe(P[REF].p[1],'R');RL[REF]='E';espalha(RL,new Set())}
+ // ramo: cada filho do Pedro e da Zair, a família dele (C) ou a dela (R)
+ RAM={pedro:'fi',zair:'fi'};for(const k of filhos('pedro'))descende(k.id).forEach(i=>RAM[i]??=k.id);
+ const c={...RAM};P.pedro.p.forEach(q=>q&&(c[q]='C'));P.zair.p.forEach(q=>q&&(c[q]='R'));delete c.pedro;delete c.zair;
+ RAM=espalha(c,new Set(['pedro','zair']));RAM.pedro=RAM.zair='fi'}
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
+/* sem ninguém escolhido em "quem é você", o parentesco é contado pelos pais ou pelo casamento */
+function neutro(id){const x=P[id],g=genero(id),s=(m,f)=>g==='f'?f:g==='m'?m:m+'(a)',pp=x.p.filter(Boolean);
+ if(pp.length)return s('filho','filha')+' de '+lista(pp.map(curto));
+ const c=conj(id).find(c=>casado(id,c));if(c)return x.rel?`${x.rel} de ${curto(c)}`:`${s('casado','casada')} com ${curto(c)}`;
+ const f=filhos(id);if(f.length)return(g==='f'?'mãe':'pai')+' de '+(f.length>3?`${curto(f[0].id)} e mais ${f.length-1}`:lista(f.map(a=>curto(a.id))));
+ return'ligação a confirmar'}
+/* o arquivo não guarda o sexo: vale primeiro a posição (pai ou mãe de alguém), depois o primeiro nome */
+const NOMES_F='valmir janice solange iris ines agnes ruth raquel isabel mabel carmen beatriz ingrid elisabeth elizabeth margareth edith judith gertrud gertrudes hedwig helen karen ellen miriam nair zair ester esther lourdes marli marlei sueli noeli roseli neli ivani irani traudi heidi rosemeri marlis doris lilian vivian suellen evelyn yasmin iracy nelly leni irmgard hildegard erika mercedes dolores'.split(' ');
+const NOMES_M='roque silvestre jose andre rene luca juca joshua noa jorge felipe felippe filipe henrique vicente alexandre guilherme dante duarte jaime josue enrique philippe wilhelm heinrich friedrich ulrich erich kurt ernst august helmut robert herbert norbert egbert albert gilbert hubert adalbert lambert david arnold leopold reinhold berthold harald gerald ronald donald bernard bernhard eduard gerhard richard leonard hendrik erik patrick isaac jacob jakob josef joseph rudolf adolf alfred manfred gottfried siegfried luiz diniz fritz franz moritz george'.split(' ');
+function genero(id){if(P[id]?.g)return P[id].g;for(const x of todos()){if(x.p[0]===id)return'm';if(x.p[1]===id)return'f'}
+ const n=prim(id).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ if(NOMES_M.includes(n))return'm';if(NOMES_F.includes(n))return'f';
+ if(/(a|ice|ane|ene|ine|one|ete|ette|eide|aide|ise|ose|ele|elle|ange|ude|ie)$/.test(n))return'f';
+ return/[oslrniumvfdktxz]$/.test(n)?'m':''}
+const linhagem=id=>{const m=new Map([[id,0]]),f=[id];for(const i of f)for(const q of P[i].p)if(q&&!m.has(q)){m.set(q,m.get(i)+1);f.push(q)}return m};
+const AVO=['','','avô','bisavô','trisavô','tetravô','pentavô','hexavô','heptavô'];
+function parentesco(id){
+ if(id===REF)return'você';
+ const g=genero(id),s=(m,f,n)=>g==='f'?f:g==='m'?m:n||m+'(a)',fem=t=>t.replace(/ô/g,'ó');
+ const avo=a=>{const t=AVO[a]||`${a-1}º avô`;return s(t,fem(t).replace('º','ª'),t)};
+ const D=linhagem(REF),X=linhagem(id);let m=null;for(const [i,a] of D)if(X.has(i)){const b=X.get(i);if(!m||a+b<m.a+m.b)m={i,a,b}}
+ const pr=P[REF].p,nl=()=>{const l=RL[id];return l==='L'?s(' paterno',' paterna',' por parte de pai'):l==='R'?s(' materno',' materna',' por parte de mãe'):''};
+ if(m){const {a,b}=m;
+  if(!b)return a===1?s('pai','mãe'):avo(a)+nl();
+  if(!a)return b===1?s('filho','filha'):b===2?s('neto','neta'):b===3?s('bisneto','bisneta'):s('descendente','descendente','descendente');
+  if(a===1&&b===1){const c=P[id].p.map(q=>q&&pr.includes(q)?q:null).filter(Boolean),ir=s('irmão','irmã','irmão(ã)');
+   return c.length===2||pr.filter(Boolean).length<2?ir:`${s('meio-irmão','meia-irmã','meio-irmão(ã)')} por parte de ${c[0]===pr[0]?'pai':'mãe'}`}
+  if(b===1)return(a===2?s('tio','tia','tio(a)'):g?s('tio-','tia-')+avo(a-1):'tio(a), irmão(ã) de '+(AVO[a]||'antepassado')+',')+nl();
+  if(a===1)return s('sobrinho','sobrinha')+(b===2?'':b===3?s('-neto','-neta','-neto(a)'):b===4?s('-bisneto','-bisneta','-bisneto(a)'):' distante');
+  if(a===2&&b===2)return s('primo','prima')+nl();
+  if(a===b)return`${s('primo','prima')} de ${a-1}º grau`;
+  if(a===3&&b===2)return`${s('primo','prima')} ${RL[id]==='R'?'da sua mãe':'do seu pai'}`;
+  if(a===2){const q=b===3&&P[id].p.find(q=>q&&linhagem(q).has(m.i));return s('filho','filha')+(q?(genero(q)==='f'?' da sua prima ':genero(q)==='m'?' do seu primo ':' de ')+curto(q):' de primo(a) distante')}
+  return s('primo','prima')+' distante'+nl()}
+ const de=RP[id];if(!de)return'parentesco a confirmar';
+ const d=RP[id]&&D.get(de),cas=RG[de]===RG[id];
+ if(cas){const par=P[id].rel||(P[de].rel?s('namorado','namorada'):s('marido','esposa','cônjuge'));if(de===REF)return par;if(d===1)return s('padrasto','madrasta','padrasto ou madrasta');
+  const p1=P[de].p;if(p1.some(q=>q&&pr.includes(q)))return s('cunhado','cunhada');if(p1.includes(REF))return s('genro','nora','genro ou nora');
+  return`${par} de ${curto(de)}`}
+ return`${RG[id]>RG[de]?s('pai','mãe'):s('filho','filha')} de ${curto(de)}`}
+const NG={6:'Trisavós do casal',5:'Bisavós do casal',4:'Avós do casal',3:'Pais do casal',2:'Pedro e Zair',1:'Filhos',0:'Netos','-1':'Bisnetos','-2':'Trinetos'};
+const NV={4:'Trisavós',3:'Bisavós',2:'Avós',1:'Pais e tios',0:'Sua geração','-1':'Filhos e sobrinhos','-2':'Netos'};
+const nomeGer=g=>{if(REF&&REF in GER){const d=g-GER[REF];return NV[d]||(d>4?`${d-1}ºs avós`:`${-d} gerações abaixo`)}return NG[g]||(g>6?`${g-3}ºs avós do casal`:`${2-g} gerações abaixo`)};
+const datas=x=>{const v=x.vivo===false||x.fal;return x.nasc&&x.fal?`${x.nasc} – ${x.fal}`:x.nasc?(v?`nasceu em ${x.nasc}`.replace('em Por volta','por volta'):x.nasc):x.fal?`faleceu em ${x.fal}`:''};
+const ano=t=>{const m=/\d{4}/.exec(t||'');return m?(/aprox/i.test(t)?'aprox. ':'')+m[0]:t||''};
+const anos=x=>datas({...x,nasc:ano(x.nasc),fal:ano(x.fal)}).replace('nasceu em','n.').replace('faleceu em','f.');
+const porNasc=(a,b)=>(+ano(P[a.id].nasc).replace(/\D/g,'')||9999)-(+ano(P[b.id].nasc).replace(/\D/g,'')||9999);
+const partiu=x=>x.vivo===false||(x.vivo==null&&!!x.fal);
+
+/* ==== árvore: cada pessoa tem um só lugar. "p:id" abre os pais dela, para cima; "f:id" abre os filhos do cartão, para baixo ==== */
+let ONDE={},GALHOS={},RAIZES=[],sel=null,marca=null;
+const V=$('#v-arvore'),abertos=new Set(['f:pedro']);
+function ramificar(){ONDE={};GALHOS={};RAIZES=[];
+ // um cartão junta a pessoa (ou os pais de alguém) com os cônjuges
+ const cartao=(ids,de,via)=>{const n={gente:[...new Set([...ids,...ids.flatMap(conj)])],de,via};n.gente.forEach(i=>ONDE[i]??=n);return n};
+ const crescer=ids=>{const f=[cartao(ids)];RAIZES.push(f[0]);const por=(k,n)=>{(GALHOS[k]??=[]).push(n);f.push(n)};
+  for(const n of f){for(const i of n.gente){const p=P[i].p.filter(q=>q&&!ONDE[q]);if(ONDE[i]===n&&p.length)por('p:'+i,cartao(p,n,'p:'+i))}
+   const k='f:'+n.gente[0];for(const x of todos().filter(x=>x.p.some(q=>n.gente.includes(q))).sort(porNasc))if(!ONDE[x.id])por(k,cartao([x.id],n,k))}};
+ crescer(['pedro','zair']);for(const i in P)if(!ONDE[i])crescer([i]);
+ for(const k of abertos)if(!GALHOS[k])abertos.delete(k)}
+const chaves=n=>[...n.gente.map(i=>'p:'+i),'f:'+n.gente[0]].filter(k=>GALHOS[k]?.[0].de===n);
+const recolher=k=>{abertos.delete(k);GALHOS[k].forEach(n=>chaves(n).forEach(recolher))};
+function botaoAbre(k,t,rotulo){const a=abertos.has(k);return el('button',{type:'button',className:'abre','data-k':k,'aria-expanded':String(a),'aria-label':rotulo,onclick:()=>alternar(k)},(a?'− ':'+ ')+t)}
+function umaPessoa(i,n){const x=P[i],d=anos(x),kp='p:'+i,pais=x.p[0]&&x.p[1]?'pais':x.p[0]?'pai':'mãe';
+ // o parentesco só aparece quando o lugar na árvore não basta para entender
+ const r=REF||x.rel||(n.gente.length>2&&i!==n.gente[0])||(n.via?.[0]==='f'&&n.de.gente.length>2&&i===n.gente[0]);
+ const sb=[r?el('span',{},REL[i]):null,d?el('span',{},d):null,partiu(x)?el('span',{className:'mem'},flor(),'em memória'):null,x.ded?el('span',{className:'duvt'},'? a confirmar'):null].filter(Boolean);
+ return el('div',{className:'um '+LADO[i]},el('button',{type:'button',className:'c','data-id':i,onclick:()=>escolher(i)},el('span',{className:'nm'},x.n),sb.length?el('span',{className:'sb'},sb):null),
+  GALHOS[kp]?.[0].de===n?botaoAbre(kp,pais,`${pais[0].toUpperCase()+pais.slice(1)} de ${x.n}`):null)}
+function galho(n,nv,nova){const cima=n.gente.filter(i=>GALHOS['p:'+i]?.[0].de===n),kf='f:'+n.gente[0],fs=GALHOS[kf]||[],de=n.via?.[0]==='p'?n.via.slice(2):null;
+ const ramos=(c,ks)=>{const ns=ks.filter(k=>abertos.has(k)).flatMap(k=>GALHOS[k]);return ns.length?el('ul',{className:c},ns.map(m=>el('li',{className:m.via===nova?'novo':'',style:'--nv:'+nv},galho(m,nv+1,nova)))):null};
+ let bf=null;if(fs.length){const ir=de&&fs.every(m=>irmaos(de).some(x=>x.id===m.gente[0])),t=`${fs.length} ${ir?'irmão':'filho'}${fs.length>1?'s':''}`+(ir?' de '+curto(de):'');bf=botaoAbre(kf,t,ir?t:`${t} de ${lista(n.gente.map(i=>P[i].n))}`)}
+ return el('div',{className:'no'},ramos('cima',cima.map(i=>'p:'+i)),
+  el('div',{className:'corpo'},el('div',{className:'cartao L'+(n.gente.some(i=>P[i].ded)?' duv':'')+(cima.length||!bf?'':' lado')},
+   el('div',{className:'gente'},de?el('p',{className:'tit'},`${P[de].p.every(Boolean)?'Pais':P[de].p[0]?'Pai':'Mãe'} de ${P[de].n}`):null,n.gente.map(i=>umaPessoa(i,n))),bf),ramos('baixo',[kf])))}
+function desenhar(nova){const [r,...soltos]=RAIZES;
+ $('#mundo').replaceChildren(el('p',{className:'sub'},'Toque no + para abrir mais gente e no nome para ver os detalhes.'),galho(r,0,nova),...(soltos.length?[el('h2',{},'Sem ligação ainda'),...soltos.map(n=>galho(n,0,nova))]:[]));
+ marcar();botaoRecolher()}
+function botaoRecolher(){$('#recolher').hidden=vista!=='arvore'||(abertos.size===1&&abertos.has('f:pedro'))}
+const naTela=(a,v)=>$$('#mundo [data-'+a+']').find(b=>b.dataset[a]===v);
+/* muda a árvore sem tirar do lugar o que a pessoa tocou */
+function segurar(a,v,fn){const y=naTela(a,v)?.getBoundingClientRect().top;$('#mundo').style.paddingBottom='';fn();const b=naTela(a,v);if(y==null||!b)return b;
+ const d=()=>b.getBoundingClientRect().top-y;V.scrollTop+=d();if(d()>1){$('#mundo').style.paddingBottom=d()+'px';V.scrollTop+=d()}return b}
+const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+/* rola só o necessário para o elemento aparecer inteiro, ou até o meio */
+function trazer(e,meio){const v=V.getBoundingClientRect(),q=$('#painel').getBoundingClientRect(),r=e.getBoundingClientRect(),a=v.top+8,b=(q.height&&q.left<v.right?Math.min(v.bottom,q.top):v.bottom)-8;
+ const d=meio?Math.min(r.top-a,(r.top+r.bottom-a-b)/2):r.top<a?r.top-a:r.bottom>b?Math.min(r.bottom-b,r.top-a):0;
+ if(d)V.scrollBy({top:d,behavior:meio||calmo.matches?'auto':'smooth'})}
+function alternar(k){const abre=!abertos.has(k);segurar('k',k,()=>{abre?abertos.add(k):recolher(k);desenhar(abre?k:null)}).focus({preventScroll:true});
+ if(abre)trazer($('#mundo .novo>.no>.corpo>.cartao'))}
+function mostrar(id,meio){if(vista!=='arvore'||!ONDE[id])return;let n=ONDE[id],falta=false;for(;n.de;n=n.de)if(!abertos.has(n.via)){abertos.add(n.via);falta=true}
+ if(falta)desenhar();trazer(naTela('id',id),meio)}
+function marcar(){const m=sel||marca;$$('.c,.ln').forEach(c=>c.classList.toggle('sel',c.dataset.id===m))}
+$('#recolher').onclick=()=>{abertos.clear();abertos.add('f:pedro');marca=null;$('#mundo').style.paddingBottom='';desenhar();V.scrollTop=0;naTela('k','f:pedro').focus({preventScroll:true})};
+
+/* ==== lista por geração ==== */
+const gerAbertas=new Set(['2','1','0','-1']);
+function geracoes(){const ids=Object.keys(ONDE),gs=[...new Set(ids.map(i=>GER[i]??'x'))].sort((a,b)=>a==='x'?1:b==='x'?-1:b-a);
+ const nome=k=>k==='C'?'Família do Pedro':k==='R'?'Família da Zair':k==='fi'?'O casal':P[k]?`Ramo: ${P[k].n}`:'Falta ligar',conta=t=>t.length===1?'1 pessoa':t.length+' pessoas';
+ const dobra=(k,cl,tit,t,f)=>el('details',{className:cl,open:gerAbertas.has(k),ontoggle:e=>e.target.open?gerAbertas.add(k):gerAbertas.delete(k)},el('summary',{},tit,el('span',{},conta(t))),f);
+ $('#v-ger').replaceChildren(el('h2',{className:'tt',style:'--m:var(--m-casal)'},'Famílias por geração'),...gs.map(g=>{const t=ids.filter(i=>(GER[i]??'x')===g),ks=[...new Set(t.map(i=>RAM[i]))].sort((a,b)=>(b==='fi')-(a==='fi')||(a==='C'||a==='R')-(b==='C'||b==='R'));
+  // nas gerações do casal para baixo, tios e primos ficam recolhidos
+  return dobra(''+g,'ger',el('h2',{},g==='x'?'Sem ligação ainda':g===2&&!REF?'Pedro, Zair e irmãos':nomeGer(g)),t,
+   el('div',{className:'lados'},ks.map(k=>{const l=t.filter(i=>RAM[i]===k),h=el('h3',{},nome(k));return g<=2&&(k==='C'||k==='R')?dobra(g+k,'L',h,l,l.map(linha)):el('div',{className:'L'},h,l.map(linha))})))}));marcar()}
+function abrirGeracao(id){gerAbertas.add(''+(GER[id]??'x')).add(GER[id]+RAM[id]);geracoes();$$('.ln').find(c=>c.dataset.id===id)?.scrollIntoView({block:'center'})}
+function linha(i){const x=P[i],f=[!x.nasc&&'nascimento',!x.local&&'cidade',x.vivo===false&&!x.fal&&'falecimento'].filter(Boolean);
+ const b=el('button',{className:`ln ${LADO[i]}${x.ded?' duv':''}`,type:'button',onclick:()=>escolher(i)},el('b',{},x.n),el('small',{className:'sb'},REL[i]),
+  [datas(x),x.local].some(Boolean)?el('small',{},[datas(x),x.local].filter(Boolean).join(' · ')):null,partiu(x)?el('small',{},el('span',{className:'mem'},flor(),'em memória')):null,
+  x.ded?el('small',{className:'duvt'},'? '+x.ded):null,f.length?el('small',{className:'fa'},'Falta: '+f.join(', ')):null);b.dataset.id=i;return b}
+
+/* ==== painel ==== */
+let modo='ver',sujo=false,volta=null;
+const dlg=$('#dlg');
+const confirmar=(t,sim)=>new Promise(r=>{const fim=v=>{dlg.onclose=null;if(dlg.open)dlg.close();r(v)};dlg.replaceChildren(el('p',{},t),el('div',{className:'fila'},el('button',{className:'p',onclick:()=>fim(true)},sim),el('button',{onclick:()=>fim(false)},'Cancelar')));dlg.onclose=()=>fim(false);dlg.showModal()});
+const podeSair=async()=>!sujo||await confirmar('Você ainda não salvou o que digitou. Sair mesmo assim?','Sair sem salvar');
+async function escolher(id,centro){if(!P[id]||!await podeSair())return;
+ if(vista==='exp'&&foco1!==id)focar(id);
+ sel=id;modo='ver';sujo=false;volta=id;segurar('id',id,painel);marcar();mostrar(id,centro);if(!history.state?.painel)history.pushState({painel:1},'');$('#painel h2')?.focus({preventScroll:true})}
+async function fechar(){if(!await podeSair())return;sujo=false;sel=marca=null;if(history.state?.painel)await new Promise(r=>{addEventListener('popstate',r,{once:true});setTimeout(r,300);history.back()});modo='ver';segurar('id',volta,painel);marcar();
+ const l=vista==='ger'?'.ln':vista==='exp'?'.fx':'.c';$$(l).find(c=>c.dataset.id===volta)?.focus({preventScroll:true})}
+const muda=(m,foco)=>{modo=m;sujo=false;painel();$('#painel').scrollTop=0;$(foco||'#painel h2')?.focus({preventScroll:true})};
+const pessoa=(i,r)=>el('button',{type:'button',className:'pes '+LADO[i],onclick:()=>escolher(i,true)},P[i].n,el('small',{},r));
+function painel(){const A=$('#painel');A.hidden=!sel||!P[sel];if(A.hidden){sel=null;return}const id=sel,x=P[id];A.className=LADO[id]+(modo==='ver'?'':' alto');A.replaceChildren();
+ A.append(el('p',{className:'rel'},REL[id][0].toUpperCase()+REL[id].slice(1)),el('h2',{tabIndex:-1},x.n),el('button',{id:'fechar','aria-label':'Fechar',type:'button',onclick:fechar},'×'));
+ if(modo==='editar')return A.append(formEditar(id));if(modo!=='ver')return A.append(formNovo(id,modo));
+ if(partiu(x))A.append(el('p',{className:'mem'},flor(),'em memória'));
+ if(x.ded)A.append(el('div',{className:'duvb'},el('b',{},'A confirmar'),x.ded));
+ const dd=v=>el('dd',{className:v?'':'nada'},v||'falta saber'),dt=t=>el('dt',{},t);
+ A.append(el('dl',{},dt('Nascimento'),dd(x.nasc),partiu(x)?[dt('Falecimento'),dd(x.fal)]:x.vivo==null?[dt('Vivo ou falecido'),dd('')]:[],dt('Cidade de origem'),dd(x.local)),x.obs?el('div',{className:'obs'},el('h3',{},'Observações e fontes'),el('p',{},...x.obs.split(/(https?:\/\/[^\s]+?)(?=\.?(?:\s|$))/).map((t,k)=>k%2?el('a',{href:t,target:'_blank',rel:'noopener noreferrer'},'ver registro'):t))):'',
+  el('button',{type:'button',className:'p',onclick:()=>muda('editar','#painel input')},'Corrigir dados'),vista==='arvore'?'':el('button',{type:'button',style:'margin-left:8px',onclick:()=>naArvore(id)},'Ver na árvore'));
+ const rep=vista==='exp';const cam=ligacao(id);if(cam.length>2)A.append(el('h3',{},REF?'O caminho até você':'Ligação com o Pedro'),el('div',{className:'cam'},cam.flatMap((i,k)=>[k?el('span',{'aria-hidden':'true'},'›'):null,el('button',{type:'button',className:LADO[i],title:P[i].n,onclick:()=>escolher(i,true)},curto(i))])));
+ const mais=(t,m,c='')=>el('button',{type:'button',className:'mais '+c,onclick:()=>muda(m,'#painel input')},t);
+ if(!rep||!x.p[0]||!x.p[1])A.append(el('h3',{},rep?'Falta na árvore':'Pais'),...[0,1].map(k=>x.p[k]?(rep?'':pessoa(x.p[k],k?'mãe':'pai')):mais(k?'+ Adicionar mãe':'+ Adicionar pai',k?'mae':'pai','pes')));
+ const ir=irmaos(id);if(ir.length&&!rep)A.append(el('h3',{},'Irmãos'),...ir.map(i=>{const c=i.p.filter(q=>q&&x.p.includes(q)),um=c.length===1&&x.p.filter(Boolean).length===2;return pessoa(i.id,um?`por parte de ${c[0]===x.p[0]?'pai':'mãe'}`:REL[i.id])}));
+ const cj=conj(id);if(cj.length&&!rep)A.append(el('h3',{},'Cônjuge ou par'),...cj.map(c=>pessoa(c,P[c].rel||P[id].rel?'namoro':casado(id,c)?'cônjuge':'filhos em comum')));
+ const fi=filhos(id);if(fi.length&&!rep)A.append(el('h3',{},'Filhos'),...fi.map(f=>pessoa(f.id,REL[f.id])));
+ A.append(el('h3',{},'Adicionar'),el('div',{className:'fila',style:'margin-top:0'},mais('+ Irmão ou irmã','irmao'),mais('+ Filho ou filha','filho'),mais('+ Cônjuge','conj')));
+ if(S.ad.some(a=>a.id===id))A.append(el('div',{className:'fila',style:'margin-top:22px'},el('button',{type:'button',onclick:()=>remover(id)},'Remover da árvore')))}
+const botoes=t=>el('div',{className:'fila'},el('button',{className:'p'},t),el('button',{type:'button',onclick:()=>muda('ver')},'Cancelar'));
+function formEditar(id){const x=P[id],I={},cp=(k,r)=>{I[k]=el('input',{value:x[k]||''});return el('label',{},r,I[k])};
+ I.vivo=el('select',{},[['','Não sei'],['1','Vivo(a)'],['0','Falecido(a)']].map(([v,t])=>el('option',{value:v},t)));I.vivo.value=x.vivo==null?'':x.vivo?'1':'0';I.obs=el('textarea',{rows:3,value:x.obs||''});
+ const f=el('form',{oninput:()=>sujo=true},cp('n','Nome completo'),el('div',{className:'duo'},cp('nasc','Nascimento'),cp('fal','Falecimento')),el('label',{},'Situação',I.vivo),cp('local','Cidade de origem'),el('label',{},'Observações e histórias',I.obs),botoes('Salvar'));
+ // grava só o que mudou, para não esconder dados novos da pesquisa
+ f.onsubmit=e=>{e.preventDefault();const o={};for(const k of ['n','nasc','fal','local','obs']){const v=I[k].value.trim();if(v!==(x[k]||''))o[k]=v||(k==='n'?x.n:' ')}
+  const v=I.vivo.value===''?null:I.vivo.value==='1';if(v!==(x.vivo??null))o.vivo=v;if(Object.keys(o).length)S.ed[id]={...S.ed[id],...o};modo='ver';sujo=false;tudo();avisar('Dados salvos.');mostrar(id);$('#painel h2')?.focus({preventScroll:true})};return f}
+function formNovo(id,t){const x=P[id],q=prim(id),tit={pai:`Quem é o pai de ${q}?`,mae:`Quem é a mãe de ${q}?`,irmao:`Novo irmão ou irmã de ${q}`,filho:`Novo filho ou filha de ${q}`,conj:`Cônjuge de ${q}`}[t];
+ if(t==='irmao'&&!x.p.some(Boolean))return el('div',{},el('h3',{},tit),el('p',{},'Adicione primeiro o pai ou a mãe, para a árvore saber onde ligar os irmãos.'),el('div',{className:'fila'},el('button',{type:'button',onclick:()=>muda('ver')},'Voltar')));
+ const nm=el('input',{}),er=el('p',{role:'alert',className:'erro'}),cj=conj(id),ou=el('select',{},cj.map(c=>el('option',{value:c},P[c].n)),el('option',{value:''},'Não sei'));
+ const f=el('form',{oninput:()=>sujo=true},el('h3',{},tit),el('label',{},'Nome',nm),t==='filho'&&cj.length?el('label',{},'Outro pai ou mãe',ou):null,er,botoes('Adicionar'));
+ f.onsubmit=e=>{e.preventDefault();const n=nm.value.trim();if(!n){er.textContent='Escreva o nome.';return nm.focus()}
+  const novo={id:'a'+Date.now(),n,vivo:null,p:[null,null],par:[]};
+  if(t==='pai'||t==='mae'){const p=[...x.p];p[t==='pai'?0:1]=novo.id;S.ed[id]={...S.ed[id],p}}
+  else if(t==='irmao')novo.p=[...x.p];
+  else if(t==='filho'){const o=cj.length&&ou.value||null;novo.p=genero(id)==='f'||(o&&genero(o)==='m'&&genero(id)!=='m')?[o,id]:[id,o]}
+  else novo.par=[id];
+  S.ad.push(novo);modo='ver';sujo=false;tudo();avisar(`${n} entrou na árvore.`);mostrar(novo.id);$('#painel h2')?.focus({preventScroll:true})};return f}
+async function remover(id){if(!await confirmar(`Remover ${P[id].n} da árvore?`,'Remover'))return;const n=P[id].n;
+ S.ad=S.ad.filter(a=>a.id!==id);const l=o=>{if(o.p)o.p=o.p.map(q=>q===id?null:q);if(o.par)o.par=o.par.filter(q=>q!==id)};S.ad.forEach(l);Object.values(S.ed).forEach(l);delete S.ed[id];sel=null;tudo();avisar(`${n} saiu da árvore.`)}
+addEventListener('keydown',e=>{if(e.key!=='Escape'||dlg.open||!sel||e.target.id==='nome')return;modo==='ver'?fechar():podeSair().then(v=>v&&muda('ver'))});
+
+/* ==== busca ==== */
+const lim=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let foco=0;
+function buscar(){const t=lim($('#nome').value.trim()),u=$('#achados'),ps=t.split(/\s+/);const r=t?todos().filter(x=>ps.every(p=>lim(x.n+' '+REL[x.id]).includes(p))).sort((a,b)=>lim(b.n).startsWith(t)-lim(a.n).startsWith(t)):[];foco=Math.max(0,Math.min(foco,r.length-1));
+ u.hidden=!t;$('#nome').setAttribute('aria-expanded',!!t);u.replaceChildren(...(r.length?r.map((x,k)=>el('li',{id:'ac'+k,role:'option','aria-selected':String(k===foco),onpointerdown:e=>{e.preventDefault();pegar(x.id)}},x.n,el('small',{},REL[x.id]))):[el('li',{role:'option','aria-disabled':'true'},'Ninguém com esse nome')]));
+ r.length?$('#nome').setAttribute('aria-activedescendant','ac'+foco):$('#nome').removeAttribute('aria-activedescendant');u.children[foco]?.scrollIntoView({block:'nearest'});return r}
+async function pegar(id){$('#nome').value='';foco=0;buscar();$('#nome').blur();if(vista==='exp'||vista==='ini')return focar(id);await escolher(id,true);if(vista==='ger')abrirGeracao(id)}
+$('#nome').oninput=()=>{foco=0;buscar()};$('#nome').onfocus=buscar;$('#nome').onblur=()=>{$('#achados').hidden=true;$('#nome').setAttribute('aria-expanded',false)};
+$('#nome').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();foco+=e.key==='ArrowDown'?1:-1;buscar()}else if(e.key==='Enter'){const r=buscar();if(r[foco])pegar(r[foco].id)}else if(e.key==='Escape'){$('#nome').value='';buscar()}};
+
+/* ==== histórias ==== */
+const secAb={};
+const secao=(t,aberta,...f)=>el('details',{className:'sec',open:secAb[t]??aberta,ontoggle:e=>{if(e.target===e.currentTarget)secAb[t]=e.target.open}},el('summary',{},el('span',{},t)),...f);
+function pistas(){const par=l=>l.map(([t,x])=>el('article',{className:'pista'},el('h3',{},t),el('p',{},x)));
+ $('#ps').replaceChildren(secao('Curiosidades',true,...par(CURIOSIDADES)),secao('O que falta descobrir',false,...par(FALTA)),secao('O que a pesquisa encontrou',false,...PISTAS.map(p=>{const f=el('p',{},'Fontes: ');p.f.forEach(([n,u],i)=>f.append(i?', ':'',el('a',{href:u,target:'_blank',rel:'noopener noreferrer'},n)));
+ return el('article',{className:'pista'},el('h3',{},p.t),el('p',{className:'grau'},p.g),el('p',{},p.x),p.f.length?f:null)})))}
+
+/* ==== backup ==== */
+/* data e hora no nome, para o arquivo novo nao se confundir com um antigo */
+const quando=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}-${z(d.getHours())}h${z(d.getMinutes())}`};
+/* outra aba aberta gravou: usa os dados dela, para uma nao apagar o que a outra gravou */
+addEventListener('storage',e=>{if(e.key!==CH||!e.newValue||sujo)return;try{const o=JSON.parse(e.newValue);if(o&&o.ed&&o.ad){S=o;tudo(false)}}catch(_){}});
+$('#exportar').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'})),download:`arvore-costa-backup-${quando()}.json`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);avisar('Backup salvo na pasta de downloads.')};
+$('#importar').onclick=()=>$('#arq').click();
+$('#arq').onchange=async e=>{const arq=e.target.files[0];if(!arq)return;let o;try{o=JSON.parse(await arq.text());if(!o||!Array.isArray(o.ad)||!o.ed||o.ad.some(a=>!a||!a.id||!a.n))throw 0}catch(_){e.target.value='';return avisar('Esse arquivo não é um backup da árvore.')}
+ e.target.value='';const tem=S.ad.length||Object.keys(S.ed).length;if(tem&&!await confirmar('O backup vai substituir o que está preenchido agora.','Abrir backup'))return;
+ S=o;sel=null;sujo=false;tudo();avisar('Backup aberto.')};
+
+/* ==== explorar: uma pessoa por vez, tocar para andar ==== */
+let foco1='pedro';
+const ABAS=['arvore','ger','tempo','pis'];
+const lerRota=()=>{const h=location.hash.slice(1),m=/^p\/(.+)$/.exec(h);let id='pedro';try{if(m)id=decodeURIComponent(m[1])}catch(_){}return{v:!h||h==='inicio'?'ini':ABAS.includes(h)?h:'exp',id:P[id]?id:'pedro'}};
+/* cada aba, pessoa e painel aberto é um passo do botão voltar */
+function vaiPara(h){if(history.state?.painel)history.replaceState(null,'','#'+h);else if(location.hash!=='#'+h)history.pushState(null,'','#'+h);rota()}
+function rota(){const {v,id}=lerRota();if(v==='exp')foco1=id;
+ if(v!==vista){vista=v;marca=null;botoesVista();if(v==='ini'){inicio();$('#v-ini').scrollTop=0}}
+ painel();marcar();if(v==='exp')explorar(true)}
+function focar(id){if(!P[id])return;if(sel!==id)sel=null;vaiPara('p/'+encodeURIComponent(id))}
+addEventListener('popstate',()=>{if(sel&&!history.state?.painel){if(sujo){history.pushState({painel:1},'');return fechar()}sel=null;modo='ver'}rota()});
+const quantos=n=>n===1?'1 filho':n+' filhos';
+/* uma pessoa por linha: nome, um resumo curto e a seta */
+function item1(id,papel){const x=P[id],n=filhos(id).length;
+ return el('li',{},el('button',{type:'button',className:'lx'+(id===REF?' eu':''),onclick:()=>focar(id)},el('span',{},el('b',{},x.n),el('small',{},[id===REF?'você':'',papel,anos(x),n&&papel!=='pai'&&papel!=='mãe'?quantos(n):''].filter(Boolean).join(' · '),x.ded?el('i',{className:'duvt'},' a confirmar'):null)),el('span',{className:'seta','aria-hidden':'true'},'›')))}
+/* atalhos: na aba Explorar mostra a pessoa, na Árvore abre o caminho até ela */
+function atalhos(){const s=$('#ir');s.replaceChildren(el('option',{value:''},'Ir para…'),...[[REF,'Você'],['pedro','Pedro e Zair'],...filhos('pedro').sort(porNasc).map(f=>[f.id,prim(f.id)]),['fernando','Pais do Pedro']].filter(a=>P[a[0]]).map(([i,t])=>el('option',{value:i},t)));
+ s.onchange=()=>{const v=s.value;s.value='';if(v)vista==='arvore'?naArvore(v):focar(v)}}
+function explorar(topo){if(!P[foco1])foco1='pedro';const id=foco1,x=P[id],E=$('#ex'),cj=conj(id),fi=filhos(id),ir=irmaos(id);
+ fi.sort(porNasc);ir.sort(porNasc);
+ // linha direta, do mais antigo até a pessoa
+ const lin=[id];for(let q=id;q=P[q].p[0]||P[q].p[1];)lin.unshift(q);
+ const quem=el('select',{id:'quem','aria-label':'Quem é você na família?',onchange:e=>{if(e.target.value)S.eu=e.target.value;else delete S.eu;tudo();if(S.eu)focar(S.eu)}},el('option',{value:''},'Ninguém escolhido'),...todos().filter(a=>GER[a.id]<=2&&a.vivo!==false&&perto(a.id)).sort((a,b)=>a.n.localeCompare(b.n)).map(a=>el('option',{value:a.id},a.n)));quem.value=REF||'';
+ const lis=(t,f)=>f.length?el('section',{className:'bl'},el('h3',{},t),el('ul',{className:'lst'},f)):'';
+ const trilho=lin.length>1?el('nav',{className:'rol lin','aria-label':'Linha direta'},lin.flatMap((i,k)=>[k?el('span',{'aria-hidden':'true'},'›'):null,el('button',{type:'button','aria-current':i===id?'true':null,onclick:()=>focar(i)},curto(i))])):null;
+ const irm=ir.map(a=>item1(a.id)),muitos=irm.length>5;
+ const tc=cj.length>1?'Pares':casado(id,cj[0]||id)?(cj[0]&&(x.rel||P[cj[0]].rel)?'Namoro':'Casamento'):'Filhos com';
+ E.replaceChildren(trilho||'',
+  el('article',{className:'fx',tabIndex:-1},el('h2',{},x.n),el('p',{className:'rel'},REL[id][0].toUpperCase()+REL[id].slice(1)),
+   el('p',{className:'dd'},[datas(x),x.local].filter(Boolean).join(' · ')||'Falta saber datas e cidade',partiu(x)?el('span',{className:'mem'},flor(),'em memória'):null),x.ded?el('p',{className:'duvt'},x.ded):null,
+   el('div',{className:'fila'},el('button',{type:'button',className:'p',onclick:()=>escolher(id)},'Detalhes'),el('button',{type:'button',onclick:()=>naArvore(id)},'Ver na árvore'))),
+  x.p.some(Boolean)?lis('Pais',[0,1].filter(k=>x.p[k]).map(k=>item1(x.p[k],k?'mãe':'pai'))):'',
+  lis(tc,cj.map(c=>item1(c))),lis(`Filhos (${fi.length})`,fi.map(a=>item1(a.id))),
+  muitos?el('details',{className:'bl'},el('summary',{},`Irmãos (${irm.length})`),el('ul',{className:'lst'},irm)):lis(`Irmãos (${irm.length})`,irm),
+  el('details',{className:'bl quem'},el('summary',{},REF?`Você é ${curto(REF)}`:'Quem é você na família?'),el('p',{},'Escolha seu nome para ver seu parentesco com cada pessoa. Fica só neste aparelho.'),quem));
+ for(const r of E.querySelectorAll('.rol'))r.scrollLeft=r.scrollWidth;
+ if(topo)$('#v-exp').scrollTop=0}
+async function naArvore(id){if(vista!=='arvore')await abrir('arvore');else if(sel)await fechar();if(vista!=='arvore'||sel)return;marca=id;marcar();mostrar(id,true);naTela('id',id)?.focus({preventScroll:true})}
+
+/* ==== início ==== */
+const ROTA=[['Costa','família do Pedro Abel','C',[['Por volta de 1951','cidade a descobrir','Nasce Pedro Abel, filho de Fernando e Cacilda.','pedro']]],
+['Rosa','família da Zair','R',[['Falta saber','Pais da Zair','Ainda não apareceu um registro com os nomes deles.','zair']]],
+['As duas juntas','desde o casamento','T',[['1975','Crissiumal, RS','Nasce Leila.','leila'],['2003','Campo Bom, RS','Onde foi registrado o óbito do Pedro Abel.','pedro']]]];
+const CAPA=['O caminho para Campo Bom','Uma cidade com nome de taquara'];
+const ANTIGAS=[['fernando','Costa','Fernando Neri e Cacilda, pais do Pedro Abel']];
+/* barrado em ponto cruz, como nos panos de parede: r = linha vermelha, b = azul */
+const PONTO=[
+'b.b.b.b.b.b.b.b.',
+'................',
+'...rr.rr........',
+'..rrrrrrr.......',
+'..rrrrrrr.......',
+'...rrrrr.....b..',
+'....rrr.....b.b.',
+'.....r.....b.r.b',
+'.....b......b.b.',
+'..b..b..b....b..',
+'..bb.b.bb.......',
+'...bbbbb........',
+'.....b..........',
+'................',
+'b.b.b.b.b.b.b.b.'];
+function bordado(D,c){const d={r:'',b:''},k=c*.16,t=c*.68,L=D[0].length*c,A=D.length*c;D.forEach((l,y)=>[...l].forEach((p,x)=>{if(p!=='.')d[p]+=`M${(x*c+k).toFixed(2)} ${(y*c+k).toFixed(2)}l${t} ${t}m-${t} 0l${t}-${t}`}));
+ return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${A}" viewBox="0 0 ${L} ${A}" fill="none" stroke-width="${c*.26}" stroke-linecap="round"><path stroke="#b8434a" d="${d.r}"/><path stroke="#2f68b5" d="${d.b}"/></svg>`)}")`}
+/* um bordado pequeno para cada aba, e a fita que fica embaixo do título */
+const BORDADOS={
+fita:['b...','.b.b','..r.'],
+arvore:['.....b.....','....bbb....','...bbrbb...','..bbbbbbb..','.bbrbbbrbb.','..bbbbbbb..','.bbbbrbbbb.','bbrbbbbbrbb','.....b.....','.....b.....','...rrrrr...'],
+casal:['...........','.bbb...rrr.','.bbb...rrr.','..b.....r..','bbbbb.rrrrr','b.b.bbr.r.r','..b....rrr.','.b.b..rrrrr','.b.b...r.r.','.b.b...r.r.','...........'],
+casa:['.....r.....','....rrr....','...rrrrr...','..rrrrrrr..','.rrrrrrrrr.','..bbbbbbb..','..b.bbb.b..','..bbbbbbb..','..bbb.bbb..','..bbb.bbb..','...........'],
+flor:['..rr.rr....','.rrrrrrr...','.rrrrrrr...','..rrrrr....','...rrr.....','....r......','....b......','.b..b..b...','.bb.b.bb...','..bbbbb....','....b......'].map(l=>'.'+l.slice(0,10)),
+ave:['......bb...','.....bbbbr.','.....bbb...','b...bbbb...','bb.bbrbbb..','.bbbrrbbb..','..bbbbbb...','...bbbb....','.....r.....','....rr.....','...........']};
+$('.barra').style.backgroundImage=bordado(PONTO,5);
+for(const k in BORDADOS)document.documentElement.style.setProperty('--m-'+k,bordado(BORDADOS[k],4));
+
+/* ==== linha do tempo: [época, ano, lado, título, texto, pessoa, fonte]; C = Pedro, R = Zair, T = os dois, L = história do lugar ==== */
+const EPOCAS=[['Antes de Crissiumal ser cidade','1874 a 1950'],['Crissiumal e Três Passos','1951 a 1980'],['Campo Bom','de 1981 até hoje']];
+let lado='';
+function linhaTempo(){$('#filtro').replaceChildren(...[['','As duas'],['C','Costa'],['R','Rosa']].map(([k,t])=>el('button',{type:'button','aria-pressed':String(lado===k),onclick:()=>{lado=k;linhaTempo();$$('#filtro button').find(b=>b.getAttribute('aria-pressed')==='true').focus({preventScroll:true})}},k?el('span',{className:'ponto t'+k}):null,t)));
+ $('#tp').replaceChildren(...EPOCAS.map(([n,a],k)=>{const l=TEMPO.filter(t=>t[0]===k&&(!lado||t[2]===lado||t[2]==='T'));return l.length?el('section',{className:'epoca'},el('h3',{},n,el('small',{},a)),el('ol',{className:'tempo'},l.map(([,ano,r,t,x,i,u])=>el('li',{className:'t'+r},el('span',{className:'an'},ano),el('div',{},el('h4',{},t),el('p',{},x),
+  (i&&P[i])||u?el('div',{className:'lk'},i&&P[i]?el('button',{type:'button',onclick:()=>focar(i)},'Ver '+curto(i)):null,u?el('a',{href:u,target:'_blank',rel:'noopener noreferrer'},'Ver fonte'):null):null))))):''}))}
+
+function inicio(){const n=Object.keys(P).length;
+ $('#resumo').textContent=`As famílias Costa e Rosa se uniram no casamento do Pedro Abel com a Zair. Aqui estão ${n} pessoas dos dois lados.`;
+ $('#rota').replaceChildren(...ROTA.map(([f,o,r,l])=>el('section',{className:'t'+r},el('h3',{className:'fam'},f,el('small',{},o)),el('ol',{className:'rota'},l.map(([a,c,t,i])=>el('li',{},el('button',{type:'button',onclick:()=>focar(i)},el('b',{},`${a} · ${c}`),el('span',{},t))))))));
+ const vai=(i,t,d)=>el('li',{},el('button',{type:'button',className:'lx',onclick:()=>focar(i)},el('span',{},el('b',{},t),el('small',{},d)),el('span',{className:'seta','aria-hidden':'true'},'›')));
+ const grupo=(t,l)=>el('div',{},el('h3',{},t),el('ul',{className:'lst'},l));
+ $('#ramos').replaceChildren(grupo('Pedro, Zair e filhos',[vai('pedro','Pedro Abel e Zair','o casal que uniu as duas famílias'),...filhos('pedro').sort(porNasc).map(x=>{const k=filhos(x.id).length;return vai(x.id,x.n,k?quantos(k):'')})]),
+  grupo('Famílias mais antigas',ANTIGAS.filter(a=>P[a[0]]).map(a=>vai(...a))));
+ $('#contos').replaceChildren(...CAPA.map(t=>CURIOSIDADES.find(c=>c[0]===t)).filter(Boolean).map(([t,x])=>el('article',{className:'conto'},el('h3',{},t),el('p',{},x))));
+ $('#faltas').replaceChildren(...FALTA.slice(0,3).map(([t,x])=>el('article',{className:'conto'},el('h3',{},t),el('p',{},x))))}
+
+/* ==== partes da página ==== */
+let vista='exp';
+async function abrir(v){if(v===vista||!await podeSair())return;if(v==='exp'&&sel)foco1=sel;sel=null;sujo=false;modo='ver';vaiPara(v==='exp'?'p/'+encodeURIComponent(foco1):v==='ini'?'inicio':v)}
+function botoesVista(){$('#fita').hidden=vista==='ini';for(const n of ['ini','exp',...ABAS])$('#v-'+n).hidden=n!==vista;const ini=vista==='ini';$('#casa').hidden=ini;
+ // a busca é uma só: fica na capa ou na barra de cima
+ ini?$('#busca1').append($('#busca')):$('#ir').after($('#busca'));$('#ferr').hidden=ini||['tempo','pis'].includes(vista);$('#ir').hidden=vista==='ger';botaoRecolher();$$('header nav button').forEach(b=>b.dataset.v===vista?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+$$('header nav button').forEach(b=>b.onclick=()=>abrir(b.dataset.v));
+function tudo(gravar=true){if(gravar)salvar();montar();desenhar();geracoes();atalhos();painel();if(vista==='exp')explorar();if(vista==='ini')inicio()}
+$('#casa').onclick=()=>abrir('ini');$$('[data-ir]').forEach(b=>b.onclick=()=>abrir(b.dataset.ir));
+montar();foco1=lerRota().id;if(lerRota().v==='ini')vista='ini';botoesVista();tudo(false);pistas();linhaTempo();if(lerRota().v!==vista)rota();
+</script>
+</body>
+</html>
